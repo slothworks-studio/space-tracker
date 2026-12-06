@@ -1,0 +1,2621 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-05T18:00:00Z",
+  "sources": [
+    "NASA JPL Horizons System (https://ssd.jpl.nasa.gov/horizons/)",
+    "NASA Space Science Data Coordinated Archive (NSSDCA)",
+    "ESA Planetary Science Archive & Mission Portal",
+    "CNSA Lunar & Deep Space Exploration Program",
+    "JAXA ISAS Mission Catalog",
+    "ISRO Space Science Missions",
+    "Minor Planet Center (MPC)"
+  ],
+  "objects": [
+    {
+      "id": "voyager-1",
+      "name": "Voyager 1",
+      "shortName": "Voyager 1",
+      "objectClass": "spacecraft",
+      "category": "interstellar",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Interstellar Space",
+      "targetBodyId": "interstellar",
+      "summary": "Humanity's farthest spacecraft, operating in interstellar space beyond the heliopause more than 165 AU from the Sun.",
+      "objectives": [
+        "Conducted close-up flybys of Jupiter (1979) and Saturn/Titan (1980)",
+        "Measure interstellar plasma, cosmic rays, and magnetic fields outside the heliosphere",
+        "Carry the Golden Record message across the Milky Way"
+      ],
+      "launch": {
+        "date": "1977-09-05T12:56:00Z",
+        "provider": "NASA / Martin Marietta",
+        "vehicle": "Titan IIIE / Centaur",
+        "site": "Cape Canaveral LC-41, Florida"
+      },
+      "lifetime": {
+        "expectedYears": 4,
+        "nominalEndDate": "1981-09-05",
+        "extendedNote": "Operating nearly 50 years post-launch on decaying Pu-238 RTGs; science instruments expected through ~2027–2030.",
+        "disposition": "Active interstellar cruise (~3.57 AU/yr outbound toward Ophiuchus)"
+      },
+      "hardware": {
+        "massKg": 721.9,
+        "powerSource": "3x MHW-RTG (Pu-238)",
+        "instruments": ["Cosmic Ray Subsystem", "Low-Energy Charged Particles", "Magnetometer", "Plasma Wave Subsystem"]
+      },
+      "identifiers": { "horizonsId": "-31", "cosparId": "1977-084A", "noradId": "10321", "nssdcaId": "1977-084A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "1977-09-05", "body": "earth", "label": "Earth Launch" },
+          { "date": "1979-03-05", "body": "jupiter", "label": "Jupiter Flyby" },
+          { "date": "1980-11-12", "body": "saturn", "label": "Saturn & Titan Flyby" },
+          { "date": "1990-02-14", "rAU": 40.5, "lonDeg": 248.0, "latDeg": 31.2, "label": "Pale Blue Dot" },
+          { "date": "2012-08-25", "rAU": 121.6, "lonDeg": 254.6, "latDeg": 34.9, "label": "Heliopause Crossing" },
+          { "date": "2026-12-05", "rAU": 172.5, "lonDeg": 255.8, "latDeg": 35.1, "label": "Deep Interstellar Medium" }
+        ],
+        "escapeRateAUPerYear": 3.57
+      },
+      "milestones": [
+        { "date": "1977-09-05", "phase": "launch", "title": "Launch aboard Titan IIIE", "description": "Departed Earth 16 days after Voyager 2 on a faster trajectory." },
+        { "date": "1979-03-05", "phase": "flyby", "title": "Jupiter Flyby", "description": "Discovered active volcanism on Io and Jupiter's faint ring system." },
+        { "date": "1980-11-12", "phase": "flyby", "title": "Saturn & Titan Flyby", "description": "Close flyby of Titan bent Voyager 1 north of the ecliptic plane." },
+        { "date": "1990-02-14", "phase": "science", "title": "Pale Blue Dot Portrait", "description": "Turned camera back to capture the Solar System Family Portrait." },
+        { "date": "2012-08-25", "phase": "extended", "title": "Entered Interstellar Space", "description": "First human-made object to cross the heliopause." },
+        { "date": "2030-01-01", "phase": "disposition", "title": "Projected RTG End-of-Power", "description": "Will continue silently drifting through the Milky Way indefinitely." }
+      ],
+      "sources": [
+        { "label": "NASA Voyager Mission", "url": "https://science.nasa.gov/mission/voyager/" },
+        { "label": "JPL Horizons (-31)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#60a5fa"
+    },
+    {
+      "id": "voyager-2",
+      "name": "Voyager 2",
+      "shortName": "Voyager 2",
+      "objectClass": "spacecraft",
+      "category": "interstellar",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Interstellar Space",
+      "targetBodyId": "interstellar",
+      "summary": "The only spacecraft to visit all four giant planets — Jupiter, Saturn, Uranus, and Neptune — now cruising south of the ecliptic in interstellar space.",
+      "objectives": [
+        "Completed the Grand Tour of all four outer giant planets",
+        "Sample southern-hemisphere interstellar plasma and cosmic rays",
+        "Compare heliopause asymmetry with Voyager 1"
+      ],
+      "launch": {
+        "date": "1977-08-20T14:29:00Z",
+        "provider": "NASA / Martin Marietta",
+        "vehicle": "Titan IIIE / Centaur",
+        "site": "Cape Canaveral LC-41, Florida"
+      },
+      "lifetime": {
+        "expectedYears": 4,
+        "nominalEndDate": "1981-08-20",
+        "extendedNote": "Over 49 years active; southern interstellar trajectory heading toward Pavo/Telescopium.",
+        "disposition": "Active interstellar cruise (~3.24 AU/yr outbound)"
+      },
+      "hardware": {
+        "massKg": 721.9,
+        "powerSource": "3x MHW-RTG (Pu-238)",
+        "instruments": ["Cosmic Ray Subsystem", "Low-Energy Charged Particles", "Magnetometer", "Plasma Wave Subsystem"]
+      },
+      "identifiers": { "horizonsId": "-32", "cosparId": "1977-076A", "noradId": "10271", "nssdcaId": "1977-076A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "1977-08-20", "body": "earth", "label": "Earth Launch" },
+          { "date": "1979-07-09", "body": "jupiter", "label": "Jupiter Flyby" },
+          { "date": "1981-08-25", "body": "saturn", "label": "Saturn Flyby" },
+          { "date": "1986-01-24", "body": "uranus", "label": "Uranus Flyby" },
+          { "date": "1989-08-25", "body": "neptune", "label": "Neptune & Triton Flyby" },
+          { "date": "2018-11-05", "rAU": 119.0, "lonDeg": 290.1, "latDeg": -33.2, "label": "Heliopause Crossing" },
+          { "date": "2026-12-05", "rAU": 144.8, "lonDeg": 291.5, "latDeg": -34.0, "label": "Southern Interstellar Medium" }
+        ],
+        "escapeRateAUPerYear": 3.24
+      },
+      "milestones": [
+        { "date": "1977-08-20", "phase": "launch", "title": "Grand Tour Launch", "description": "Launched to exploit the rare 176-year outer-planet alignment." },
+        { "date": "1979-07-09", "phase": "flyby", "title": "Jupiter Flyby", "description": "Detailed imaging of Europa's fractured ice shell." },
+        { "date": "1986-01-24", "phase": "flyby", "title": "Uranus Flyby", "description": "Discovered 10 moons, two new rings, and a 59° tilted magnetic field." },
+        { "date": "1989-08-25", "phase": "flyby", "title": "Neptune & Triton Flyby", "description": "Discovered nitrogen geysers on Triton; plunged southward." },
+        { "date": "2018-11-05", "phase": "extended", "title": "Entered Interstellar Space", "description": "Second spacecraft to cross into the interstellar medium." }
+      ],
+      "sources": [
+        { "label": "NASA Voyager 2", "url": "https://science.nasa.gov/mission/voyager/" },
+        { "label": "JPL Horizons (-32)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "new-horizons",
+      "name": "New Horizons",
+      "shortName": "New Horizons",
+      "objectClass": "spacecraft",
+      "category": "flyby",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Kuiper Belt",
+      "targetBodyId": "pluto",
+      "summary": "Fastest spacecraft launched directly to escape velocity; transformed Pluto and Kuiper Belt object Arrokoth from pixels into worlds.",
+      "objectives": [
+        "Map geology, surface composition, and atmosphere of the Pluto–Charon system",
+        "Conduct first close exploration of a pristine cold-classical Kuiper Belt object (486958 Arrokoth)",
+        "Measure outer heliosphere dust, solar wind, and cosmic optical background"
+      ],
+      "launch": {
+        "date": "2006-01-19T19:00:00Z",
+        "provider": "United Launch Alliance (Lockheed Martin)",
+        "vehicle": "Atlas V 551",
+        "site": "Cape Canaveral SLC-41, Florida"
+      },
+      "lifetime": {
+        "expectedYears": 10,
+        "nominalEndDate": "2016-01-19",
+        "extendedNote": "Second Kuiper Belt Extended Mission approved into the late 2020s; currently >65 AU from the Sun.",
+        "disposition": "Active Kuiper Belt & heliospheric science cruise (~2.9 AU/yr)"
+      },
+      "hardware": {
+        "massKg": 478,
+        "powerSource": "GPHS-RTG (Pu-238)",
+        "instruments": ["LORRI", "Ralph", "Alice", "REX", "SWAP", "PEPSSI", "SDC"]
+      },
+      "identifiers": { "horizonsId": "-98", "cosparId": "2006-001A", "noradId": "28928", "nssdcaId": "2006-001A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2006-01-19", "body": "earth", "label": "Earth Launch" },
+          { "date": "2007-02-28", "body": "jupiter", "label": "Jupiter Gravity Assist" },
+          { "date": "2015-07-14", "body": "pluto", "label": "Pluto–Charon Flyby" },
+          { "date": "2019-01-01", "rAU": 43.3, "lonDeg": 291.0, "latDeg": 1.6, "label": "Arrokoth Flyby" },
+          { "date": "2026-12-05", "rAU": 66.2, "lonDeg": 296.4, "latDeg": 2.4, "label": "Outer Kuiper Belt" }
+        ],
+        "escapeRateAUPerYear": 2.91
+      },
+      "milestones": [
+        { "date": "2006-01-19", "phase": "launch", "title": "Atlas V 551 Launch", "description": "Passed Moon's orbit in just 9 hours." },
+        { "date": "2007-02-28", "phase": "flyby", "title": "Jupiter Gravity Assist", "description": "Gained 4 km/s boost and imaged volcanic plumes on Io." },
+        { "date": "2015-07-14", "phase": "flyby", "title": "Pluto–Charon Flyby", "description": "Revealed Sputnik Planitia's nitrogen ice heart and water-ice mountains." },
+        { "date": "2019-01-01", "phase": "flyby", "title": "Arrokoth Flyby", "description": "Farthest object ever closely explored — a bilobed contact binary." },
+        { "date": "2029-01-01", "phase": "extended", "title": "Extended Heliospheric Ops", "description": "Transitioning toward outer heliosphere & potential distant KBO observations." }
+      ],
+      "sources": [
+        { "label": "NASA New Horizons", "url": "https://science.nasa.gov/mission/new-horizons/" },
+        { "label": "JPL Horizons (-98)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#f59e0b"
+    },
+    {
+      "id": "jwst",
+      "name": "James Webb Space Telescope",
+      "shortName": "JWST",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["NASA", "ESA", "CSA"],
+      "primaryNation": "USA",
+      "nations": ["USA", "Europe", "Canada"],
+      "targetBody": "Sun-Earth L2",
+      "targetBodyId": "earth",
+      "summary": "Premier 6.5-meter gold-coated infrared observatory peering back to cosmic dawn, exoplanet atmospheres, and solar system icy worlds.",
+      "objectives": [
+        "Observe the earliest galaxies formed within a few hundred million years of the Big Bang",
+        "Perform transmission spectroscopy on rocky and gas-giant exoplanet atmospheres",
+        "Study star birth and protoplanetary disks shrouded in interstellar dust"
+      ],
+      "launch": {
+        "date": "2021-12-25T12:20:00Z",
+        "provider": "Arianespace",
+        "vehicle": "Ariane 5 ECA",
+        "site": "Guiana Space Centre, ELA-3, Kourou"
+      },
+      "lifetime": {
+        "expectedYears": 10,
+        "nominalEndDate": "2031-12-25",
+        "extendedNote": "Pinpoint Ariane 5 insertion conserved propellant for 20+ years of operations.",
+        "disposition": "Active science operations in Sun-Earth L2 halo orbit"
+      },
+      "hardware": {
+        "massKg": 6161,
+        "powerSource": "Solar array (2 kW) + 5-layer Kapton sunshield",
+        "instruments": ["NIRCam", "NIRSpec", "MIRI", "FGS/NIRISS"]
+      },
+      "identifiers": { "horizonsId": "-170", "cosparId": "2021-130A", "noradId": "50463", "nssdcaId": "2021-130A" },
+      "ephemeris": {
+        "model": "lagrange",
+        "parentBody": "earth",
+        "lagrangePoint": "L2",
+        "haloRadiusKm": 800000,
+        "haloPeriodDays": 180,
+        "i": 28,
+        "phaseOffsetDeg": 15
+      },
+      "milestones": [
+        { "date": "2021-12-25", "phase": "launch", "title": "Christmas Day Launch", "description": "Launched cleanly aboard Ariane 5 ECA from French Guiana." },
+        { "date": "2022-01-08", "phase": "deployment", "title": "Mirror & Sunshield Unfolded", "description": "Completed 344 single-point-of-failure deployments without anomaly." },
+        { "date": "2022-01-24", "phase": "orbit", "title": "Sun-Earth L2 Insertion", "description": "Settled into halo orbit ~1.5 million km beyond Earth." },
+        { "date": "2022-07-12", "phase": "science", "title": "First Full-Color Science Images", "description": "Released SMACS 0723 Deep Field, Carina Nebula, and WASP-96b spectrum." },
+        { "date": "2031-12-25", "phase": "disposition", "title": "Nominal 10-Year Milestone", "description": "Expected to remain productive into the 2040s." }
+      ],
+      "sources": [
+        { "label": "NASA Webb", "url": "https://science.nasa.gov/mission/webb/" },
+        { "label": "ESA Webb", "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb" }
+      ],
+      "accentColor": "#facc15"
+    },
+    {
+      "id": "hubble",
+      "name": "Hubble Space Telescope",
+      "shortName": "Hubble",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["NASA", "ESA"],
+      "primaryNation": "USA",
+      "nations": ["USA", "Europe"],
+      "targetBody": "Earth (LEO)",
+      "targetBodyId": "earth",
+      "summary": "Iconic 2.4-meter UV/optical/near-IR observatory in Low Earth Orbit that revolutionized modern astrophysics over 36+ years.",
+      "objectives": [
+        "Pin down the expansion rate of the universe (Hubble constant)",
+        "Observe UV spectra inaccessible to JWST and ground telescopes",
+        "Track outer-planet weather, supernovae, and galaxy evolution"
+      ],
+      "launch": {
+        "date": "1990-04-24T12:33:51Z",
+        "provider": "NASA",
+        "vehicle": "Space Shuttle Discovery (STS-31)",
+        "site": "Kennedy Space Center LC-39B"
+      },
+      "lifetime": {
+        "expectedYears": 15,
+        "nominalEndDate": "2005-04-24",
+        "extendedNote": "Serviced five times by Space Shuttle crews; operating in reduced-gyro science mode into the late 2020s.",
+        "disposition": "Active LEO science; eventual controlled deorbit or reboost under study"
+      },
+      "hardware": {
+        "massKg": 11110,
+        "powerSource": "Rigid solar arrays + NiH batteries",
+        "instruments": ["WFC3", "ACS", "COS", "STIS", "NICMOS"]
+      },
+      "identifiers": { "horizonsId": "-48", "cosparId": "1990-037B", "noradId": "20580", "nssdcaId": "1990-037B" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "earth",
+        "a": 6910,
+        "e": 0.0003,
+        "i": 28.47,
+        "om": 120,
+        "w": 45,
+        "ma": 30,
+        "periodDays": 0.0663,
+        "visualOrbitRadius": 1.38
+      },
+      "milestones": [
+        { "date": "1990-04-24", "phase": "launch", "title": "Deployed by STS-31", "description": "Placed into 540 km Low Earth Orbit." },
+        { "date": "1993-12-02", "phase": "deployment", "title": "Servicing Mission 1 (COSTAR)", "description": "Corrected spherical aberration, restoring razor-sharp vision." },
+        { "date": "1995-12-18", "phase": "science", "title": "Hubble Deep Field", "description": "Revealed thousands of distant galaxies in an empty patch of sky." },
+        { "date": "2009-05-11", "phase": "extended", "title": "Servicing Mission 4", "description": "Installed WFC3 and COS, extending science life by decades." },
+        { "date": "2030-01-01", "phase": "disposition", "title": "Projected Orbital Decay Window", "description": "Expected atmospheric reentry in early-to-mid 2030s unless reboosted." }
+      ],
+      "sources": [
+        { "label": "NASA Hubble", "url": "https://science.nasa.gov/mission/hubble/" }
+      ],
+      "accentColor": "#93c5fd"
+    },
+    {
+      "id": "parker-solar-probe",
+      "name": "Parker Solar Probe",
+      "shortName": "Parker Solar",
+      "objectClass": "spacecraft",
+      "category": "solar_probe",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Sun (Corona)",
+      "targetBodyId": "sun",
+      "summary": "Fastest human-made object in history (~692,000 km/h), diving repeatedly through the Sun's outer corona to unlock solar wind mysteries.",
+      "objectives": [
+        "Trace how energy and heat move through the solar corona",
+        "Discover mechanisms accelerating the solar wind and energetic particles",
+        "Sample magnetized plasma inside the Alfvén critical surface"
+      ],
+      "launch": {
+        "date": "2018-08-12T07:31:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Delta IV Heavy",
+        "site": "Cape Canaveral SLC-37B"
+      },
+      "lifetime": {
+        "expectedYears": 7,
+        "nominalEndDate": "2025-08-12",
+        "extendedNote": "Completed all 7 Venus gravity assists; reached record 6.1 million km perihelion in Dec 2024 and now in extended coronal science.",
+        "disposition": "Active tight 88-day heliocentric orbit around the Sun"
+      },
+      "hardware": {
+        "massKg": 685,
+        "powerSource": "Water-cooled retractable solar arrays + carbon-composite TPS heat shield",
+        "instruments": ["FIELDS", "WISPR", "SWEAP", "IS☉IS"]
+      },
+      "identifiers": { "horizonsId": "-96", "cosparId": "2018-065A", "noradId": "43592", "nssdcaId": "2018-065A" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2460668.5,
+        "a": 0.388,
+        "e": 0.882,
+        "i": 3.4,
+        "om": 165.0,
+        "w": 195.0,
+        "ma": 12.0,
+        "periodDays": 88.0
+      },
+      "milestones": [
+        { "date": "2018-08-12", "phase": "launch", "title": "Launch on Delta IV Heavy", "description": "Launched directly toward Venus for the first of seven gravity assists." },
+        { "date": "2021-04-28", "phase": "science", "title": "Touched the Sun", "description": "First spacecraft to fly inside the Sun's Alfvén critical surface." },
+        { "date": "2024-12-24", "phase": "perihelion", "title": "Closest Solar Approach (6.1M km)", "description": "Achieved 692,000 km/h — fastest human-made object ever." },
+        { "date": "2026-06-01", "phase": "extended", "title": "Extended Coronal Observations", "description": "Sampling solar maximum-to-declining cycle dynamics." }
+      ],
+      "sources": [
+        { "label": "NASA Parker Solar Probe", "url": "https://science.nasa.gov/mission/parker-solar-probe/" },
+        { "label": "JPL Horizons (-96)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#fb923c"
+    },
+    {
+      "id": "solar-orbiter",
+      "name": "Solar Orbiter",
+      "shortName": "Solar Orbiter",
+      "objectClass": "spacecraft",
+      "category": "solar_probe",
+      "status": "active",
+      "agencies": ["ESA", "NASA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe", "USA"],
+      "targetBody": "Sun (High-Latitude)",
+      "targetBodyId": "sun",
+      "summary": "ESA/NASA heliophysics observatory using Venus gravity assists to climb out of the ecliptic and capture the first close-up images of the Sun's poles.",
+      "objectives": [
+        "Image the Sun's uncharted polar regions to understand the 11-year solar magnetic cycle",
+        "Link remote-sensing solar images directly to in-situ solar wind measurements",
+        "Observe coronal mass ejections from inside Mercury's orbit"
+      ],
+      "launch": {
+        "date": "2020-02-10T04:03:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 411",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 7,
+        "nominalEndDate": "2027-02-10",
+        "extendedNote": "Extended mission through 2030 will tilt orbital inclination up to 33° above the solar equator.",
+        "disposition": "Active inclined heliocentric science orbit"
+      },
+      "hardware": {
+        "massKg": 1800,
+        "powerSource": "Solar arrays + titanium heat shield with peepholes",
+        "instruments": ["EUI", "PHI", "Metis", "SPICE", "SoloHI", "STIX", "MAG", "SWA", "RPW", "EPD"]
+      },
+      "identifiers": { "horizonsId": "-144", "cosparId": "2020-010A", "noradId": "45167", "nssdcaId": "2020-010A" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2460676.5,
+        "a": 0.615,
+        "e": 0.535,
+        "i": 17.0,
+        "om": 210.0,
+        "w": 118.0,
+        "ma": 95.0,
+        "periodDays": 176.2
+      },
+      "milestones": [
+        { "date": "2020-02-10", "phase": "launch", "title": "Atlas V Launch", "description": "Joint ESA-led heliophysics mission departed Cape Canaveral." },
+        { "date": "2022-03-26", "phase": "perihelion", "title": "First Close Perihelion (0.32 AU)", "description": "Captured highest-resolution full-disk extreme-UV Sun images." },
+        { "date": "2025-02-18", "phase": "flyby", "title": "Venus Gravity Assist #4", "description": "Tilted orbit to 17° for humanity's first dedicated view of the solar poles." },
+        { "date": "2030-12-01", "phase": "extended", "title": "33° Polar Science Peak", "description": "Maximum solar-latitude vantage point." }
+      ],
+      "sources": [
+        { "label": "ESA Solar Orbiter", "url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "bepicolombo",
+      "name": "BepiColombo",
+      "shortName": "BepiColombo",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "en_route",
+      "agencies": ["ESA", "JAXA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe", "Japan"],
+      "targetBody": "Mercury",
+      "targetBodyId": "mercury",
+      "summary": "Joint ESA/JAXA dual-orbiter mission executing nine planetary gravity assists to enter Mercury orbit and study its iron core and magnetosphere.",
+      "objectives": [
+        "Deploy ESA's Mercury Planetary Orbiter (MPO) and JAXA's Mercury Magnetospheric Orbiter (Mio)",
+        "Investigate Mercury's unexpectedly large iron core and weak global magnetic field",
+        "Map permanently shadowed polar water-ice craters"
+      ],
+      "launch": {
+        "date": "2018-10-20T01:45:28Z",
+        "provider": "Arianespace",
+        "vehicle": "Ariane 5 ECA",
+        "site": "Guiana Space Centre, ELA-3, Kourou"
+      },
+      "lifetime": {
+        "expectedYears": 8,
+        "nominalEndDate": "2028-11-01",
+        "extendedNote": "Thruster power adjustment shifted Mercury orbit insertion from Dec 2025 to November 2026.",
+        "disposition": "Mercury orbit insertion in Nov 2026, followed by 1–2 years of dual-orbiter science"
+      },
+      "hardware": {
+        "massKg": 4100,
+        "powerSource": "Solar electric propulsion (MTM) + radiation-hardened solar panels",
+        "instruments": ["SIMBIO-SYS", "BELA", "MERTIS", "MIXS", "MPO-MAG", "Mio Plasma Suite"]
+      },
+      "identifiers": { "horizonsId": "-121", "cosparId": "2018-080A", "noradId": "43653", "nssdcaId": "2018-080A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2018-10-20", "body": "earth", "label": "Earth Launch" },
+          { "date": "2020-10-15", "body": "venus", "label": "Venus Flyby #1" },
+          { "date": "2021-10-01", "body": "mercury", "label": "Mercury Flyby #1" },
+          { "date": "2024-09-04", "body": "mercury", "label": "Mercury Flyby #4" },
+          { "date": "2025-01-08", "body": "mercury", "label": "Mercury Flyby #6" },
+          { "date": "2026-11-20", "body": "mercury", "label": "Mercury Orbit Insertion" },
+          { "date": "2029-05-01", "body": "mercury", "label": "Science Phase Complete" }
+        ]
+      },
+      "milestones": [
+        { "date": "2018-10-20", "phase": "launch", "title": "Ariane 5 Launch", "description": "Composite stack (MPO + Mio + MTM) launched from Kourou." },
+        { "date": "2020-10-15", "phase": "flyby", "title": "Venus Flybys", "description": "Two Venus gravity assists shed orbital energy toward the inner system." },
+        { "date": "2025-01-08", "phase": "flyby", "title": "Sixth Mercury Flyby", "description": "Skimmed 295 km over Mercury's shadowed north pole." },
+        { "date": "2026-11-20", "phase": "orbit", "title": "Mercury Orbit Insertion", "description": "MPO and JAXA's Mio separate into complementary science orbits." },
+        { "date": "2028-11-01", "phase": "disposition", "title": "Nominal Science Completion", "description": "Optional 1-year extension before eventual Mercury impact." }
+      ],
+      "sources": [
+        { "label": "ESA BepiColombo", "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" },
+        { "label": "JAXA Mio", "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/bepicolombo.html" }
+      ],
+      "accentColor": "#22d3ee"
+    },
+    {
+      "id": "akatsuki",
+      "name": "Akatsuki (Venus Climate Orbiter)",
+      "shortName": "Akatsuki",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "completed",
+      "agencies": ["JAXA"],
+      "primaryNation": "Japan",
+      "nations": ["Japan"],
+      "targetBody": "Venus",
+      "targetBodyId": "venus",
+      "summary": "JAXA's resilient Venus orbiter that recovered from a 2010 engine failure to enter orbit five years later and uncover Venus's atmospheric super-rotation.",
+      "objectives": [
+        "Explain the super-rotation of Venus's 360 km/h upper cloud deck",
+        "Discover giant stationary gravity waves spanning 10,000 km across Venus",
+        "Search for active lightning and volcanism through infrared windows"
+      ],
+      "launch": {
+        "date": "2010-05-20T21:58:22Z",
+        "provider": "Mitsubishi Heavy Industries / JAXA",
+        "vehicle": "H-IIA 202",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2017-12-07",
+        "extendedNote": "Operated over 8 years in Venus orbit until communication loss in April 2024.",
+        "disposition": "Inactive in elliptical Venus orbit (contact lost April 2024)"
+      },
+      "hardware": {
+        "massKg": 517,
+        "powerSource": "Two solar paddles (700 W at Venus)",
+        "instruments": ["UVI", "LIR", "IR1", "IR2", "LAC", "USO"]
+      },
+      "identifiers": { "horizonsId": "-5", "cosparId": "2010-020D", "noradId": "36577", "nssdcaId": "2010-020D" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "venus",
+        "a": 190000,
+        "e": 0.92,
+        "i": 3.0,
+        "om": 40,
+        "w": 100,
+        "ma": 60,
+        "periodDays": 10.5,
+        "visualOrbitRadius": 1.65
+      },
+      "milestones": [
+        { "date": "2010-05-20", "phase": "launch", "title": "H-IIA Launch from Tanegashima", "description": "Launched alongside IKAROS solar sail demonstrator." },
+        { "date": "2015-12-07", "phase": "orbit", "title": "Heroic Venus Orbit Insertion", "description": "Used tiny attitude thrusters to enter orbit 5 years after main engine failure." },
+        { "date": "2017-01-16", "phase": "science", "title": "Giant Stationary Wave Discovered", "description": "Revealed continental-scale thermal tide bow wave over Aphrodite Terra." },
+        { "date": "2024-04-29", "phase": "disposition", "title": "Loss of Attitude Control & Signal", "description": "Ended nearly 9 years of continuous Venus meteorology." }
+      ],
+      "sources": [
+        { "label": "JAXA Akatsuki", "url": "https://akatsuki.isas.jaxa.jp/en/" }
+      ],
+      "accentColor": "#fb7185"
+    },
+    {
+      "id": "perseverance",
+      "name": "Mars 2020 Perseverance Rover",
+      "shortName": "Perseverance",
+      "objectClass": "spacecraft",
+      "category": "rover",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Mars (Jezero Crater)",
+      "targetBodyId": "mars",
+      "summary": "Car-sized nuclear astrobiology rover exploring Jezero Crater's ancient river delta, caching Martian rock cores, and having deployed the Ingenuity helicopter.",
+      "objectives": [
+        "Search for ancient microbial biosignatures in Jezero Crater's lacustrine sediments",
+        "Collect and seal rock/regolith cores for future Mars Sample Return",
+        "Demonstrate in-situ oxygen production (MOXIE) and powered Martian flight (Ingenuity)"
+      ],
+      "launch": {
+        "date": "2020-07-30T11:50:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 541",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2023-01-06",
+        "extendedNote": "Climbing Jezero Crater rim in extended mission; MMRTG capable of 14+ years.",
+        "disposition": "Active surface exploration on Mars (Jezero Crater rim)"
+      },
+      "hardware": {
+        "massKg": 1025,
+        "powerSource": "MMRTG (Pu-238, ~110 W)",
+        "instruments": ["Mastcam-Z", "SuperCam", "PIXL", "SHERLOC", "RIMFAX", "MEDA", "MOXIE"]
+      },
+      "identifiers": { "horizonsId": "-168", "cosparId": "2020-052A", "noradId": "45983", "nssdcaId": "2020-052A" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "mars",
+        "latDeg": 18.38,
+        "lonDeg": 77.58,
+        "siteName": "Jezero Crater"
+      },
+      "milestones": [
+        { "date": "2020-07-30", "phase": "launch", "title": "Atlas V Launch", "description": "Departed during the 2020 Mars transfer window." },
+        { "date": "2021-02-18", "phase": "landing", "title": "Sky Crane Landing in Jezero", "description": "Terrain Relative Navigation guided touchdown inside an ancient lakebed." },
+        { "date": "2021-04-19", "phase": "science", "title": "Ingenuity First Powered Flight", "description": "First controlled aerodynamic flight on another planet (72 total flights)." },
+        { "date": "2023-01-29", "phase": "sample", "title": "Three Forks Sample Depot Complete", "description": "Placed 10 backup titanium sample tubes on the Martian surface." },
+        { "date": "2024-12-12", "phase": "extended", "title": "Reached Jezero Crater Rim", "description": "Began exploring Mars's oldest Noachian crustal rocks." }
+      ],
+      "sources": [
+        { "label": "NASA Mars 2020", "url": "https://science.nasa.gov/mission/mars-2020-perseverance/" }
+      ],
+      "accentColor": "#f97316"
+    },
+    {
+      "id": "curiosity",
+      "name": "Mars Science Laboratory (Curiosity)",
+      "shortName": "Curiosity",
+      "objectClass": "spacecraft",
+      "category": "rover",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Mars (Gale Crater)",
+      "targetBodyId": "mars",
+      "summary": "Veteran nuclear-powered rover ascending Mount Sharp in Gale Crater for over 14 years, documenting Mars's transition from habitable lake to arid desert.",
+      "objectives": [
+        "Assess whether ancient Mars ever possessed chemical and environmental conditions for life",
+        "Characterize the geological strata of Mount Sharp (Aeolis Mons)",
+        "Measure surface radiation to prepare for future human Mars missions"
+      ],
+      "launch": {
+        "date": "2011-11-26T15:02:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 541",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2014-06-28",
+        "extendedNote": "Over 4,900 Martian sols completed and 33+ km driven up Mount Sharp.",
+        "disposition": "Active surface science in Gale Crater sulfate-bearing layers"
+      },
+      "hardware": {
+        "massKg": 899,
+        "powerSource": "MMRTG (Pu-238)",
+        "instruments": ["ChemCam", "Mastcam", "SAM", "CheMin", "APXS", "MAHLI", "RAD", "REMS", "DAN"]
+      },
+      "identifiers": { "horizonsId": "-76", "cosparId": "2011-070A", "noradId": "37936", "nssdcaId": "2011-070A" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "mars",
+        "latDeg": -4.59,
+        "lonDeg": 137.44,
+        "siteName": "Gale Crater / Mount Sharp"
+      },
+      "milestones": [
+        { "date": "2011-11-26", "phase": "launch", "title": "MSL Launch", "description": "Launched aboard Atlas V 541." },
+        { "date": "2012-08-06", "phase": "landing", "title": "First Sky Crane Touchdown", "description": "Landed at Bradbury Landing in Gale Crater." },
+        { "date": "2013-03-12", "phase": "science", "title": "Habitable Ancient Lake Confirmed", "description": "Yellowknife Bay mudstone showed sulfur, nitrogen, phosphorus, and carbon." },
+        { "date": "2024-07-18", "phase": "extended", "title": "Pure Sulfur Crystals Discovered", "description": "Crushed a rock in Gediz Vallis channel revealing pure elemental sulfur." }
+      ],
+      "sources": [
+        { "label": "NASA Curiosity", "url": "https://science.nasa.gov/mission/msl-curiosity/" }
+      ],
+      "accentColor": "#ef4444"
+    },
+    {
+      "id": "mro",
+      "name": "Mars Reconnaissance Orbiter",
+      "shortName": "MRO",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Mars",
+      "targetBodyId": "mars",
+      "summary": "Workhorse Mars orbiter imaging the planet at 30 cm resolution with HiRISE and relaying terabits of telemetry for surface rovers.",
+      "objectives": [
+        "Map Martian geology and landing hazards at sub-meter resolution",
+        "Probe buried water-ice glaciers with SHARAD shallow radar",
+        "Serve as primary high-bandwidth telecom relay for Mars surface missions"
+      ],
+      "launch": {
+        "date": "2005-08-12T11:43:00Z",
+        "provider": "Lockheed Martin",
+        "vehicle": "Atlas V 401",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2008-11-01",
+        "extendedNote": "Over 20 years in Mars orbit; returned more data than all other deep-space missions combined.",
+        "disposition": "Active polar science & relay orbit around Mars"
+      },
+      "hardware": {
+        "massKg": 2180,
+        "powerSource": "Two solar panels (2 kW at Mars)",
+        "instruments": ["HiRISE", "CTX", "MARCI", "CRISM", "MCS", "SHARAD"]
+      },
+      "identifiers": { "horizonsId": "-74", "cosparId": "2005-029A", "noradId": "28768", "nssdcaId": "2005-029A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "mars",
+        "a": 3675,
+        "e": 0.008,
+        "i": 92.7,
+        "om": 15,
+        "w": 90,
+        "ma": 110,
+        "periodDays": 0.0778,
+        "visualOrbitRadius": 1.18
+      },
+      "milestones": [
+        { "date": "2005-08-12", "phase": "launch", "title": "Launch from Cape Canaveral", "description": "Departed Earth aboard Atlas V 401." },
+        { "date": "2006-03-10", "phase": "orbit", "title": "Mars Orbit Insertion & Aerobraking", "description": "500 aerobraking passes lowered orbit to 300 km polar science altitude." },
+        { "date": "2011-08-04", "phase": "science", "title": "Recurring Slope Lineae Discovered", "description": "High-resolution seasonal monitoring transformed Mars surface science." },
+        { "date": "2026-03-10", "phase": "extended", "title": "20 Years at Mars", "description": "Continues supporting Perseverance, Curiosity, and future landings." }
+      ],
+      "sources": [
+        { "label": "NASA MRO", "url": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/" }
+      ],
+      "accentColor": "#60a5fa"
+    },
+    {
+      "id": "tianwen-1",
+      "name": "Tianwen-1 & Zhurong",
+      "shortName": "Tianwen-1",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["CNSA"],
+      "primaryNation": "China",
+      "nations": ["China"],
+      "targetBody": "Mars (Utopia Planitia)",
+      "targetBodyId": "mars",
+      "summary": "China's landmark first independent Mars mission — achieving orbit, soft landing, and roving in a single attempt, with the orbiter still conducting global science.",
+      "objectives": [
+        "Map Martian global topography, subsurface water-ice, and ionosphere from orbit",
+        "Deploy Zhurong rover to investigate Utopia Planitia's ancient coastal plains",
+        "Demonstrate deep-space navigation, entry/descent/landing, and Mars relay operations"
+      ],
+      "launch": {
+        "date": "2020-07-23T04:41:15Z",
+        "provider": "CASC / CNSA",
+        "vehicle": "Long March 5 (Y4)",
+        "site": "Wenchang Space Launch Site, Hainan"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2023-02-10",
+        "extendedNote": "Zhurong drove 1.92 km before entering dust-induced hibernation (May 2022); the Tianwen-1 orbiter remains active.",
+        "disposition": "Orbiter active in elliptical Mars science orbit; Zhurong dormant in Utopia Planitia"
+      },
+      "hardware": {
+        "massKg": 5000,
+        "powerSource": "Solar arrays (orbiter & rover)",
+        "instruments": ["HiRIC", "MoRIC", "MOSIR Radar", "MINPA", "MMS", "RoPeR GPR", "MarSCoDe"]
+      },
+      "identifiers": { "horizonsId": "-99", "cosparId": "2020-049A", "noradId": "45935", "nssdcaId": "2020-049A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "mars",
+        "a": 9800,
+        "e": 0.62,
+        "i": 86.9,
+        "om": 145,
+        "w": 220,
+        "ma": 200,
+        "periodDays": 0.326,
+        "visualOrbitRadius": 1.48
+      },
+      "milestones": [
+        { "date": "2020-07-23", "phase": "launch", "title": "Long March 5 Launch", "description": "China's first interplanetary mission lifted off from Wenchang." },
+        { "date": "2021-02-10", "phase": "orbit", "title": "Mars Orbit Insertion", "description": "Entered capture orbit and surveyed Utopia Planitia landing zone." },
+        { "date": "2021-05-14", "phase": "landing", "title": "Zhurong Touchdown", "description": "Made China the second nation to operate a rover on Mars." },
+        { "date": "2022-06-29", "phase": "science", "title": "Complete Global Mars Map", "description": "Orbiter finished medium-resolution full-planet coverage including both poles." }
+      ],
+      "sources": [
+        { "label": "CNSA Planetary Exploration", "url": "https://www.cnsa.gov.cn/english/" }
+      ],
+      "accentColor": "#ff5e6c"
+    },
+    {
+      "id": "tianwen-2",
+      "name": "Tianwen-2",
+      "shortName": "Tianwen-2",
+      "objectClass": "spacecraft",
+      "category": "sample_return",
+      "status": "en_route",
+      "agencies": ["CNSA"],
+      "primaryNation": "China",
+      "nations": ["China"],
+      "targetBody": "469219 Kamoʻoalewa & 311P",
+      "targetBodyId": "earth",
+      "summary": "Ambitious Chinese dual-target deep-space mission collecting samples from Earth quasi-satellite asteroid Kamoʻoalewa before cruising to main-belt comet 311P/PANSTARRS.",
+      "objectives": [
+        "Rendezvous with and sample rapid-rotating quasi-satellite asteroid 469219 Kamoʻoalewa (possible lunar ejecta)",
+        "Return ~100 g asteroid sample capsule to Earth in late 2027",
+        "Use Earth gravity assist to reach active main-belt comet 311P/PANSTARRS in the mid-2030s"
+      ],
+      "launch": {
+        "date": "2025-05-28T17:31:00Z",
+        "provider": "CASC / CNSA",
+        "vehicle": "Long March 3B",
+        "site": "Xichang Satellite Launch Center, China"
+      },
+      "lifetime": {
+        "expectedYears": 10,
+        "nominalEndDate": "2035-06-01",
+        "extendedNote": "Two-phase mission: ~2.5-year asteroid sample return + ~7-year main-belt comet rendezvous.",
+        "disposition": "Active deep-space rendezvous & sample-collection phase at Kamoʻoalewa"
+      },
+      "hardware": {
+        "massKg": 2100,
+        "powerSource": "Two circular fan-shaped solar arrays + ion thrusters",
+        "instruments": ["Anchor-and-Attach Sampler", "Touch-and-Go Sampler", "Multi-Spectral Camera", "Thermal IR Spectrometer", "Radar"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2025-114A", "noradId": null, "nssdcaId": null },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2461000.5,
+        "a": 1.001,
+        "e": 0.104,
+        "i": 7.77,
+        "om": 66.5,
+        "w": 307.2,
+        "ma": 240.0,
+        "periodDays": 365.9
+      },
+      "milestones": [
+        { "date": "2025-05-28", "phase": "launch", "title": "Long March 3B Launch", "description": "Launched cleanly on direct heliocentric transfer to Kamoʻoalewa." },
+        { "date": "2026-07-01", "phase": "orbit", "title": "Kamoʻoalewa Rendezvous", "description": "Characterization and multi-mode surface sampling of the 50 m quasi-satellite." },
+        { "date": "2027-11-29", "phase": "sample", "title": "Earth Sample Capsule Return", "description": "Releases reentry capsule while main bus slingshots toward 311P." },
+        { "date": "2035-01-24", "phase": "orbit", "title": "311P/PANSTARRS Comet Arrival", "description": "First close-up study of a main-belt active comet." }
+      ],
+      "sources": [
+        { "label": "CNSA Tianwen-2 Overview", "url": "https://www.cnsa.gov.cn/english/" }
+      ],
+      "accentColor": "#f43f5e"
+    },
+    {
+      "id": "hope-emm",
+      "name": "Emirates Mars Mission (Hope)",
+      "shortName": "Hope (Al-Amal)",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["MBRSC"],
+      "primaryNation": "UAE",
+      "nations": ["UAE"],
+      "targetBody": "Mars",
+      "targetBodyId": "mars",
+      "summary": "The Arab world's first interplanetary mission, monitoring Mars's complete diurnal weather cycle and Deimos from a wide high-altitude equatorial orbit.",
+      "objectives": [
+        "Build the first holistic picture of Mars's daily and seasonal atmospheric dynamics",
+        "Link lower-atmosphere dust storms to upper-atmosphere hydrogen and oxygen escape",
+        "Conduct close flybys and spectral scans of Martian moon Deimos"
+      ],
+      "launch": {
+        "date": "2020-07-19T21:58:14Z",
+        "provider": "Mitsubishi Heavy Industries (Japan)",
+        "vehicle": "H-IIA 202",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2023-02-09",
+        "extendedNote": "Mission extended multiple times following crisp Deimos flybys and continuous Mars climate datasets.",
+        "disposition": "Active high-altitude equatorial science orbit around Mars"
+      },
+      "hardware": {
+        "massKg": 1350,
+        "powerSource": "Two solar panels (1.8 kW)",
+        "instruments": ["EXI Imager", "EMIRS Infrared Spectrometer", "EMUS Ultraviolet Spectrometer"]
+      },
+      "identifiers": { "horizonsId": "-62", "cosparId": "2020-047A", "noradId": "45918", "nssdcaId": "2020-047A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "mars",
+        "a": 31500,
+        "e": 0.36,
+        "i": 25.0,
+        "om": 80,
+        "w": 15,
+        "ma": 310,
+        "periodDays": 2.29,
+        "visualOrbitRadius": 1.85
+      },
+      "milestones": [
+        { "date": "2020-07-19", "phase": "launch", "title": "H-IIA Launch from Tanegashima", "description": "UAE's Al-Amal spacecraft launched in partnership with LASP/MHI." },
+        { "date": "2021-02-09", "phase": "orbit", "title": "Mars Orbit Insertion", "description": "Made UAE the 5th entity to reach Mars orbit." },
+        { "date": "2023-03-10", "phase": "flyby", "title": "Close Deimos Flyby (100 km)", "description": "Captured sharpest-ever views of Deimos's far side, supporting a Martian origin." }
+      ],
+      "sources": [
+        { "label": "MBRSC Emirates Mars Mission", "url": "https://www.emiratesmarsmission.ae/" }
+      ],
+      "accentColor": "#34d399"
+    },
+    {
+      "id": "mars-express",
+      "name": "Mars Express",
+      "shortName": "Mars Express",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["ESA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe"],
+      "targetBody": "Mars",
+      "targetBodyId": "mars",
+      "summary": "ESA's first planetary orbiter — operating at Mars for over 22 years, mapping subsurface ice, Phobos, and Martian minerals in stereo 3D.",
+      "objectives": [
+        "Produce global 3D color topographic imagery of Mars (HRSC)",
+        "Detect subsurface water-ice deposits with MARSIS deep-sounding radar",
+        "Monitor atmospheric methane and perform recurring close Phobos flybys"
+      ],
+      "launch": {
+        "date": "2003-06-02T17:45:26Z",
+        "provider": "Starsem",
+        "vehicle": "Soyuz-FG / Fregat",
+        "site": "Baikonur Cosmodrome, Kazakhstan"
+      },
+      "lifetime": {
+        "expectedYears": 2,
+        "nominalEndDate": "2005-11-30",
+        "extendedNote": "Extended through at least 2026–2028; one of the longest-lived interplanetary spacecraft ever.",
+        "disposition": "Active elliptical polar orbit around Mars"
+      },
+      "hardware": {
+        "massKg": 1120,
+        "powerSource": "Two solar wings (650 W at Mars)",
+        "instruments": ["HRSC", "OMEGA", "MARSIS", "PFS", "SPICAM", "ASPERA-3", "MaRS"]
+      },
+      "identifiers": { "horizonsId": "-41", "cosparId": "2003-022A", "noradId": "27816", "nssdcaId": "2003-022A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "mars",
+        "a": 8650,
+        "e": 0.57,
+        "i": 86.3,
+        "om": 265,
+        "w": 45,
+        "ma": 55,
+        "periodDays": 0.29,
+        "visualOrbitRadius": 1.35
+      },
+      "milestones": [
+        { "date": "2003-06-02", "phase": "launch", "title": "Soyuz-FG Launch", "description": "ESA's maiden Mars mission launched from Baikonur." },
+        { "date": "2003-12-25", "phase": "orbit", "title": "Mars Orbit Insertion", "description": "Entered Mars orbit on Christmas Day 2003." },
+        { "date": "2018-07-25", "phase": "science", "title": "Subglacial South Polar Anomaly", "description": "MARSIS radar revealed bright basal reflections beneath Planum Australe." },
+        { "date": "2026-12-25", "phase": "extended", "title": "23 Years in Mars Orbit", "description": "Continues stereo imaging, Phobos flybys, and rover relay support." }
+      ],
+      "sources": [
+        { "label": "ESA Mars Express", "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "mmx",
+      "name": "MMX (Martian Moons eXploration)",
+      "shortName": "MMX",
+      "objectClass": "spacecraft",
+      "category": "sample_return",
+      "status": "planned",
+      "agencies": ["JAXA", "CNES", "DLR", "NASA"],
+      "primaryNation": "Japan",
+      "nations": ["Japan", "France", "Germany", "USA"],
+      "targetBody": "Mars / Phobos",
+      "targetBodyId": "mars",
+      "summary": "JAXA-led sample return mission to Martian moon Phobos — carrying a Franco-German rover (IDEFIX) to solve the origin of Mars's two moons.",
+      "objectives": [
+        "Determine whether Phobos and Deimos are captured asteroids or giant-impact ejecta from Mars",
+        "Deploy the CNES/DLR IDEFIX micro-rover onto Phobos's microgravity surface",
+        "Collect >10 g of Phobos regolith and return it to Earth in 2031"
+      ],
+      "launch": {
+        "date": "2026-10-01T00:00:00Z",
+        "provider": "Mitsubishi Heavy Industries / JAXA",
+        "vehicle": "H3-24L",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 5,
+        "nominalEndDate": "2031-07-01",
+        "extendedNote": "5-year round trip: 1 yr transit, 3 yrs at Mars/Phobos, 1 yr return to Earth.",
+        "disposition": "Mars transit & Phobos sample-return campaign (2026–2031)"
+      },
+      "hardware": {
+        "massKg": 4000,
+        "powerSource": "Solar arrays",
+        "instruments": ["MEGANE (NASA)", "MIRS (CNES)", "TENGOO", "OROCHI", "LIDAR", "IDEFIX Rover", "Corer Sampler"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": null, "noradId": null, "nssdcaId": null },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2026-10-01", "body": "earth", "label": "H3 Launch" },
+          { "date": "2027-08-15", "body": "mars", "label": "Mars Orbit Insertion" },
+          { "date": "2029-06-01", "body": "mars", "label": "Phobos Sampling & IDEFIX Rover" },
+          { "date": "2031-07-15", "body": "earth", "label": "Phobos Sample Return to Earth" }
+        ]
+      },
+      "milestones": [
+        { "date": "2026-10-01", "phase": "launch", "title": "H3 Launch Window", "description": "Departs Tanegashima for Mars during the late-2026 transfer window." },
+        { "date": "2027-08-15", "phase": "orbit", "title": "Mars & Phobos QSO Arrival", "description": "Enters Quasi-Satellite Orbit around Phobos." },
+        { "date": "2029-05-01", "phase": "sample", "title": "Phobos Corer Sampling", "description": "Touches down twice to collect >10 g of subsurface Phobos material." },
+        { "date": "2031-07-15", "phase": "disposition", "title": "Sample Capsule Return", "description": "Delivers first-ever samples from the Martian system to Woomera, Australia." }
+      ],
+      "sources": [
+        { "label": "JAXA MMX Mission", "url": "https://www.mmx.jaxa.jp/en/" }
+      ],
+      "accentColor": "#fb923c"
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "shortName": "Juno",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Jupiter",
+      "targetBodyId": "jupiter",
+      "summary": "Solar-powered armored polar orbiter probing beneath Jupiter's dense cloud tops and performing breathtaking close flybys of Ganymede, Europa, and Io.",
+      "objectives": [
+        "Map Jupiter's deep gravitational and magnetic fields to reveal its fuzzy core",
+        "Measure deep atmospheric water abundance and polar cyclone clusters",
+        "Observe volcanic lava lakes on Io and surface tectonics on Europa and Ganymede"
+      ],
+      "launch": {
+        "date": "2011-08-05T16:25:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 551",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 7,
+        "nominalEndDate": "2018-07-30",
+        "extendedNote": "Over 10 years at Jupiter; radiation-hardened titanium vault has endured 70+ perijoves.",
+        "disposition": "Extended Jovian system exploration; planned eventual deorbit into Jupiter"
+      },
+      "hardware": {
+        "massKg": 3625,
+        "powerSource": "Three 9-meter radiation-hardened solar wings (450 W at Jupiter)",
+        "instruments": ["JunoCam", "MWR", "JIRAM", "MAG", "JADE", "JEDI", "Waves", "UVS", "Gravity Science"]
+      },
+      "identifiers": { "horizonsId": "-61", "cosparId": "2011-040A", "noradId": "37773", "nssdcaId": "2011-040A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "jupiter",
+        "a": 1400000,
+        "e": 0.94,
+        "i": 89.8,
+        "om": 35,
+        "w": 170,
+        "ma": 40,
+        "periodDays": 33.0,
+        "visualOrbitRadius": 2.9
+      },
+      "milestones": [
+        { "date": "2011-08-05", "phase": "launch", "title": "Launch to Jupiter", "description": "Farthest solar-powered spacecraft ever sent into deep space at launch." },
+        { "date": "2016-07-05", "phase": "orbit", "title": "Jupiter Orbit Insertion", "description": "Entered polar orbit skimming just 4,200 km above Jupiter's cloud tops." },
+        { "date": "2021-06-07", "phase": "flyby", "title": "Ganymede Close Flyby", "description": "Kicked off extended tour of Jupiter's Galilean moons." },
+        { "date": "2023-12-30", "phase": "flyby", "title": "Io Close Flyby (1,500 km)", "description": "Captured closest images of Io's erupting volcanoes in two decades." }
+      ],
+      "sources": [
+        { "label": "NASA Juno", "url": "https://science.nasa.gov/mission/juno/" },
+        { "label": "JPL Horizons (-61)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#f59e0b"
+    },
+    {
+      "id": "europa-clipper",
+      "name": "Europa Clipper",
+      "shortName": "Europa Clipper",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "en_route",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Jupiter / Europa",
+      "targetBodyId": "jupiter",
+      "summary": "NASA's largest planetary spacecraft — currently en route to Jupiter to conduct 49 close flybys of icy moon Europa and assess its subsurface ocean's habitability.",
+      "objectives": [
+        "Determine thickness of Europa's ice shell and salinity/depth of its global ocean",
+        "Analyze surface organic chemistry and hunt for active water-vapor plumes",
+        "Map Europa's geology at high resolution to scout future lander sites"
+      ],
+      "launch": {
+        "date": "2024-10-14T16:06:00Z",
+        "provider": "SpaceX",
+        "vehicle": "Falcon Heavy (Expendable)",
+        "site": "Kennedy Space Center LC-39A"
+      },
+      "lifetime": {
+        "expectedYears": 10,
+        "nominalEndDate": "2034-09-01",
+        "extendedNote": "Uses Mars (2025) and Earth (Dec 2026) gravity assists to arrive at Jupiter in April 2030.",
+        "disposition": "En route to Jupiter (Earth gravity assist Dec 2026; JOI April 2030)"
+      },
+      "hardware": {
+        "massKg": 6065,
+        "powerSource": "Massive 30.5 m wingspan solar arrays (700 W at Jupiter)",
+        "instruments": ["EIS", "E-THEMIS", "MISE", "Europa-UVS", "REASON Radar", "ECM", "PIMS", "MASPEX", "SUDA"]
+      },
+      "identifiers": { "horizonsId": "-159", "cosparId": "2024-182A", "noradId": "61556", "nssdcaId": "2024-182A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2024-10-14", "body": "earth", "label": "Falcon Heavy Launch" },
+          { "date": "2025-03-01", "body": "mars", "label": "Mars Gravity Assist" },
+          { "date": "2026-12-03", "body": "earth", "label": "Earth Gravity Assist" },
+          { "date": "2028-08-01", "rAU": 3.4, "lonDeg": 122.0, "latDeg": 1.1, "label": "Outer Belt Cruise" },
+          { "date": "2030-04-11", "body": "jupiter", "label": "Jupiter Orbit Insertion" },
+          { "date": "2034-09-01", "body": "jupiter", "label": "49 Europa Flybys Complete" }
+        ]
+      },
+      "milestones": [
+        { "date": "2024-10-14", "phase": "launch", "title": "Falcon Heavy Launch", "description": "Launched from KSC Pad 39A on a Mars-Earth Gravity Assist trajectory." },
+        { "date": "2025-03-01", "phase": "flyby", "title": "Mars Gravity Assist", "description": "Tested REASON ice-penetrating radar and thermal imager during Mars pass." },
+        { "date": "2026-12-03", "phase": "flyby", "title": "Earth Gravity Assist", "description": "Slingshots cleanly onto the direct 3.3-year leg to Jupiter." },
+        { "date": "2030-04-11", "phase": "orbit", "title": "Jupiter Orbit Insertion", "description": "Begins 4-year campaign of 49 low-altitude Europa flybys." },
+        { "date": "2034-09-01", "phase": "disposition", "title": "Planned Ganymede Impact", "description": "Protects Europa's ocean from biological contamination." }
+      ],
+      "sources": [
+        { "label": "NASA Europa Clipper", "url": "https://europa.nasa.gov/" },
+        { "label": "JPL Horizons (-159)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "juice",
+      "name": "JUICE (Jupiter Icy Moons Explorer)",
+      "shortName": "JUICE",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "en_route",
+      "agencies": ["ESA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe"],
+      "targetBody": "Jupiter / Ganymede",
+      "targetBodyId": "jupiter",
+      "summary": "ESA's flagship outer-system mission cruising toward Jupiter to study Europa, Callisto, and become the first spacecraft ever to orbit Ganymede.",
+      "objectives": [
+        "Enter orbit around Ganymede — the Solar System's largest moon and only moon with an intrinsic magnetosphere",
+        "Characterize subsurface liquid oceans beneath Ganymede, Callisto, and Europa",
+        "Study Jupiter's complex magnetosphere-moon plasma coupling"
+      ],
+      "launch": {
+        "date": "2023-04-14T12:14:36Z",
+        "provider": "Arianespace",
+        "vehicle": "Ariane 5 ECA",
+        "site": "Guiana Space Centre, ELA-3, Kourou"
+      },
+      "lifetime": {
+        "expectedYears": 12,
+        "nominalEndDate": "2035-09-01",
+        "extendedNote": "Completed world's first Lunar-Earth Gravity Assist (Aug 2024) and Venus flyby (Aug 2025); arrives Jupiter July 2031.",
+        "disposition": "En route to Jupiter (Earth flyby Sep 2026 & Jan 2029; JOI July 2031)"
+      },
+      "hardware": {
+        "massKg": 6070,
+        "powerSource": "85 m² cross-shaped solar arrays",
+        "instruments": ["JANUS", "MAJIS", "UVS", "SWI", "GALA", "RIME Radar", "J-MAG", "PEP", "RPWI", "3GM"]
+      },
+      "identifiers": { "horizonsId": "-28", "cosparId": "2023-054A", "noradId": "56176", "nssdcaId": "2023-054A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2023-04-14", "body": "earth", "label": "Ariane 5 Launch" },
+          { "date": "2024-08-20", "body": "earth", "label": "Lunar-Earth Flyby" },
+          { "date": "2025-08-31", "body": "venus", "label": "Venus Gravity Assist" },
+          { "date": "2026-09-29", "body": "earth", "label": "Earth Gravity Assist #2" },
+          { "date": "2029-01-18", "body": "earth", "label": "Earth Gravity Assist #3" },
+          { "date": "2031-07-21", "body": "jupiter", "label": "Jupiter Orbit Insertion" },
+          { "date": "2034-12-01", "body": "jupiter", "label": "Ganymede Orbit Insertion" }
+        ]
+      },
+      "milestones": [
+        { "date": "2023-04-14", "phase": "launch", "title": "Final Ariane 5 Science Launch", "description": "Departed Kourou on an 8-year interplanetary journey." },
+        { "date": "2024-08-20", "phase": "flyby", "title": "First-Ever Lunar-Earth Gravity Assist", "description": "Double slingshot past the Moon and Earth." },
+        { "date": "2025-08-31", "phase": "flyby", "title": "Venus Gravity Assist", "description": "Used high-gain antenna as thermal parasol near Venus." },
+        { "date": "2026-09-29", "phase": "flyby", "title": "Earth Flyby #2", "description": "Pumps orbital aphelion outward toward the asteroid belt." },
+        { "date": "2031-07-21", "phase": "orbit", "title": "Jupiter Arrival", "description": "Begins 35 icy moon flybys culminating in Ganymede orbit (2034)." }
+      ],
+      "sources": [
+        { "label": "ESA JUICE", "url": "https://www.esa.int/Science_Exploration/Space_Science/Juice" },
+        { "label": "JPL Horizons (-28)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#818cf8"
+    },
+    {
+      "id": "psyche",
+      "name": "Psyche",
+      "shortName": "Psyche",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "en_route",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "16 Psyche (Metal Asteroid)",
+      "targetBodyId": "heliocentric",
+      "summary": "Solar-electric spacecraft cruising to metal-rich main-belt asteroid 16 Psyche — potentially the exposed iron-nickel core of an early planetesimal.",
+      "objectives": [
+        "Determine whether 16 Psyche is an exposed protoplanetary core or unmelted metal-rich rock",
+        "Measure remnant magnetization and elemental composition from progressively closer orbits",
+        "Demonstrate Deep Space Optical Communications (DSOC) laser links across interplanetary distances"
+      ],
+      "launch": {
+        "date": "2023-10-13T14:19:43Z",
+        "provider": "SpaceX",
+        "vehicle": "Falcon Heavy",
+        "site": "Kennedy Space Center LC-39A"
+      },
+      "lifetime": {
+        "expectedYears": 8,
+        "nominalEndDate": "2031-11-01",
+        "extendedNote": "Completed Mars gravity assist in May 2026; Hall-effect thrusters spiraling smoothly toward 16 Psyche (arrival Aug 2029).",
+        "disposition": "Active solar-electric cruise to 16 Psyche"
+      },
+      "hardware": {
+        "massKg": 2747,
+        "powerSource": "Cross-shaped solar arrays (21 kW at 1 AU) + 4x Xenon Hall thrusters",
+        "instruments": ["Multispectral Imager", "Gamma Ray & Neutron Spectrometer", "Magnetometer", "Gravity Science", "DSOC Laser"]
+      },
+      "identifiers": { "horizonsId": "-255", "cosparId": "2023-157A", "noradId": "58049", "nssdcaId": "2023-157A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2023-10-13", "body": "earth", "label": "Falcon Heavy Launch" },
+          { "date": "2024-12-01", "rAU": 1.62, "lonDeg": 165.0, "latDeg": 2.0, "label": "DSOC Laser Milestone" },
+          { "date": "2026-05-23", "body": "mars", "label": "Mars Gravity Assist" },
+          { "date": "2027-12-01", "rAU": 2.45, "lonDeg": 295.0, "latDeg": 2.8, "label": "Main Belt Spiral" },
+          { "date": "2029-08-01", "rAU": 2.92, "lonDeg": 34.0, "latDeg": 3.1, "label": "16 Psyche Orbit Capture" }
+        ]
+      },
+      "milestones": [
+        { "date": "2023-10-13", "phase": "launch", "title": "Falcon Heavy Launch", "description": "First primary NASA science mission launched on Falcon Heavy." },
+        { "date": "2024-04-08", "phase": "science", "title": "DSOC Laser Record", "description": "Beamed engineering data via laser from >226 million km away." },
+        { "date": "2026-05-23", "phase": "flyby", "title": "Mars Gravity Assist", "description": "Slingshotted outward into the Main Asteroid Belt." },
+        { "date": "2029-08-01", "phase": "orbit", "title": "16 Psyche Arrival", "description": "Enters 26 months of multi-altitude mapping orbits." }
+      ],
+      "sources": [
+        { "label": "NASA Psyche", "url": "https://science.nasa.gov/mission/psyche/" },
+        { "label": "JPL Horizons (-255)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#a78bfa"
+    },
+    {
+      "id": "lucy",
+      "name": "Lucy",
+      "shortName": "Lucy",
+      "objectClass": "spacecraft",
+      "category": "flyby",
+      "status": "en_route",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Jupiter Trojans",
+      "targetBodyId": "jupiter",
+      "summary": "12-year grand tour of Jupiter's untouched L4 and L5 Trojan asteroids — fossil remnants of the Solar System's planetary formation.",
+      "objectives": [
+        "Fly past 11 asteroids across the Main Belt and both Jupiter Trojan swarms (L4 & L5)",
+        "Measure surface geology, craters, masses, and compositions of primordial planetesimals",
+        "Test models of giant-planet migration (Nice Model)"
+      ],
+      "launch": {
+        "date": "2021-10-16T09:34:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 401",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 12,
+        "nominalEndDate": "2033-03-02",
+        "extendedNote": "Already discovered Dinkinesh's contact-binary moon Selam (2023) and visited Donaldjohanson (Apr 2025); first L4 Trojan arrival Aug 2027.",
+        "disposition": "Active outbound cruise to Jupiter L4 Trojan swarm"
+      },
+      "hardware": {
+        "massKg": 1550,
+        "powerSource": "Two 7.3 m circular fan solar arrays",
+        "instruments": ["L'LORRI", "L'Ralph", "L'TES", "TTCam", "Radio Science"]
+      },
+      "identifiers": { "horizonsId": "-49", "cosparId": "2021-093A", "noradId": "49328", "nssdcaId": "2021-093A" },
+      "ephemeris": {
+        "model": "trajectory",
+        "parentBody": "sun",
+        "waypoints": [
+          { "date": "2021-10-16", "body": "earth", "label": "Earth Launch" },
+          { "date": "2023-11-01", "rAU": 2.25, "lonDeg": 152.0, "latDeg": 2.0, "label": "Dinkinesh & Selam Flyby" },
+          { "date": "2024-12-13", "body": "earth", "label": "Earth Gravity Assist #2" },
+          { "date": "2025-04-20", "rAU": 2.38, "lonDeg": 188.0, "latDeg": 4.4, "label": "Donaldjohanson Flyby" },
+          { "date": "2026-12-05", "rAU": 4.25, "lonDeg": 244.0, "latDeg": 8.2, "label": "Approaching L4 Trojans" },
+          { "date": "2027-08-12", "rAU": 5.19, "lonDeg": 272.0, "latDeg": 11.4, "label": "Eurybates Flyby (L4)" },
+          { "date": "2033-03-02", "rAU": 5.21, "lonDeg": 325.0, "latDeg": -16.0, "label": "Patroclus–Menoetius (L5)" }
+        ]
+      },
+      "milestones": [
+        { "date": "2021-10-16", "phase": "launch", "title": "Atlas V Launch", "description": "Named after the Australopithecus fossil for studying solar system fossils." },
+        { "date": "2023-11-01", "phase": "flyby", "title": "Dinkinesh & Selam", "description": "Discovered the first known contact-binary asteroid moon." },
+        { "date": "2025-04-20", "phase": "flyby", "title": "52246 Donaldjohanson Flyby", "description": "Full dress rehearsal in the Main Belt before entering the Trojan cloud." },
+        { "date": "2027-08-12", "phase": "flyby", "title": "Eurybates L4 Arrival", "description": "First of four L4 Trojan encounters (2027–2028)." },
+        { "date": "2033-03-02", "phase": "flyby", "title": "Patroclus–Menoetius Binary", "description": "Culminating flyby of the L5 binary Trojan pair." }
+      ],
+      "sources": [
+        { "label": "NASA Lucy", "url": "https://science.nasa.gov/mission/lucy/" },
+        { "label": "JPL Horizons (-49)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#34d399"
+    },
+    {
+      "id": "osiris-apex",
+      "name": "OSIRIS-APEX (ex-OSIRIS-REx)",
+      "shortName": "OSIRIS-APEX",
+      "objectClass": "spacecraft",
+      "category": "sample_return",
+      "status": "en_route",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "99942 Apophis (ex-Bennu)",
+      "targetBodyId": "heliocentric",
+      "summary": "After returning 121.6 g of pristine carbonaceous rubble from asteroid Bennu in 2023, the healthy spacecraft was redirected to rendezvous with asteroid Apophis right after its historic 2029 Earth flyby.",
+      "objectives": [
+        "Successfully delivered largest-ever asteroid sample (121.6 g from Bennu) to Earth",
+        "Study how Earth's tidal forces physically reshape stony asteroid 99942 Apophis in April 2029",
+        "Fire thrusters near Apophis's surface to expose and analyze fresh subsurface material"
+      ],
+      "launch": {
+        "date": "2016-09-08T23:05:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 411",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 7,
+        "nominalEndDate": "2023-09-24",
+        "extendedNote": "Extended 7+ years as OSIRIS-APEX; executing six close perihelion passes inside Venus's orbit to catch Apophis in 2029.",
+        "disposition": "Active extended cruise to 99942 Apophis (arrival April 2029)"
+      },
+      "hardware": {
+        "massKg": 2110,
+        "powerSource": "Two solar panels",
+        "instruments": ["OCAMS", "OVIRS", "OTES", "OLA (CSA)", "REXIS"]
+      },
+      "identifiers": { "horizonsId": "-64", "cosparId": "2016-055A", "noradId": "41757", "nssdcaId": "2016-055A" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2461000.5,
+        "a": 0.905,
+        "e": 0.44,
+        "i": 3.2,
+        "om": 204.0,
+        "w": 126.0,
+        "ma": 155.0,
+        "periodDays": 314.5
+      },
+      "milestones": [
+        { "date": "2016-09-08", "phase": "launch", "title": "OSIRIS-REx Launch", "description": "Departed for near-Earth asteroid 101955 Bennu." },
+        { "date": "2020-10-20", "phase": "sample", "title": "TAG Sampling on Bennu", "description": "Plunged into Bennu's surprisingly low-density rubble surface." },
+        { "date": "2023-09-24", "phase": "sample", "title": "Utah Sample Return", "description": "Delivered 121.6 g of organic- and water-bearing asteroid material." },
+        { "date": "2029-04-21", "phase": "orbit", "title": "Apophis Rendezvous", "description": "Arrives days after Apophis passes closer than geostationary satellites." }
+      ],
+      "sources": [
+        { "label": "NASA OSIRIS-APEX", "url": "https://science.nasa.gov/mission/osiris-apex/" },
+        { "label": "JPL Horizons (-64)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#2dd4bf"
+    },
+    {
+      "id": "hayabusa2",
+      "name": "Hayabusa2# (Extended Mission)",
+      "shortName": "Hayabusa2#",
+      "objectClass": "spacecraft",
+      "category": "sample_return",
+      "status": "en_route",
+      "agencies": ["JAXA"],
+      "primaryNation": "Japan",
+      "nations": ["Japan"],
+      "targetBody": "1998 KY26 (ex-Ryugu)",
+      "targetBodyId": "heliocentric",
+      "summary": "JAXA's celebrated Ryugu sample-return probe, now on an 11-year extended mission ('Hayabusa2 Sharp') flying past Torifune (July 2026) toward tiny rapid-spinner 1998 KY26.",
+      "objectives": [
+        "Returned 5.4 g of pristine surface & crater-excavated subsurface samples from asteroid Ryugu (2020)",
+        "Execute high-speed flyby of asteroid 98943 Torifune in July 2026",
+        "Rendezvous with 30-meter rapid-spinning asteroid 1998 KY26 in July 2031"
+      ],
+      "launch": {
+        "date": "2014-12-03T04:22:04Z",
+        "provider": "Mitsubishi Heavy Industries / JAXA",
+        "vehicle": "H-IIA 202",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 6,
+        "nominalEndDate": "2020-12-06",
+        "extendedNote": "With half its xenon ion propellant remaining after Ryugu return, JAXA extended the mission through 2031.",
+        "disposition": "Active deep-space ion-engine cruise toward 1998 KY26"
+      },
+      "hardware": {
+        "massKg": 609,
+        "powerSource": "Solar panels + 4x microwave discharge ion engines",
+        "instruments": ["ONC-T/W1/W2", "TIR", "NIRS3", "LIDAR", "MINERVA-II (deployed)", "MASCOT (deployed)"]
+      },
+      "identifiers": { "horizonsId": "-37", "cosparId": "2014-076A", "noradId": "40319", "nssdcaId": "2014-076A" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2461000.5,
+        "a": 1.18,
+        "e": 0.21,
+        "i": 3.9,
+        "om": 175.0,
+        "w": 240.0,
+        "ma": 60.0,
+        "periodDays": 468.0
+      },
+      "milestones": [
+        { "date": "2014-12-03", "phase": "launch", "title": "H-IIA Launch from Tanegashima", "description": "Departed for C-type asteroid 162173 Ryugu." },
+        { "date": "2019-04-05", "phase": "sample", "title": "Artificial Crater Impact on Ryugu", "description": "Fired copper impactor to expose pristine subsurface asteroid rock." },
+        { "date": "2020-12-05", "phase": "sample", "title": "Woomera Sample Capsule Return", "description": "Delivered 5.4 g of Ryugu material containing 20+ amino acids." },
+        { "date": "2026-07-05", "phase": "flyby", "title": "98943 Torifune Flyby", "description": "High-speed encounter testing autonomous optical navigation." },
+        { "date": "2031-07-01", "phase": "orbit", "title": "1998 KY26 Rendezvous", "description": "First close exploration of a 10-minute-rotation micro-asteroid." }
+      ],
+      "sources": [
+        { "label": "JAXA Hayabusa2#", "url": "https://www.hayabusa2.jaxa.jp/en/" },
+        { "label": "JPL Horizons (-37)", "url": "https://ssd.jpl.nasa.gov/horizons/app.html" }
+      ],
+      "accentColor": "#fb923c"
+    },
+    {
+      "id": "hera",
+      "name": "Hera",
+      "shortName": "Hera",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "en_route",
+      "agencies": ["ESA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe"],
+      "targetBody": "65803 Didymos / Dimorphos",
+      "targetBodyId": "heliocentric",
+      "summary": "Europe's planetary defense detective arriving at binary asteroid Didymos–Dimorphos in late 2026 to inspect the aftermath of NASA's DART kinetic impact.",
+      "objectives": [
+        "Measure exact mass, internal structure, and DART impact crater/deformation of Dimorphos",
+        "Deploy two deep-space CubeSats (Juventas and Milani) for radar & hyperspectral closeups",
+        "Validate kinetic deflection models to protect Earth from future asteroid hazards"
+      ],
+      "launch": {
+        "date": "2024-10-07T14:52:00Z",
+        "provider": "SpaceX",
+        "vehicle": "Falcon 9 Block 5",
+        "site": "Cape Canaveral SLC-40"
+      },
+      "lifetime": {
+        "expectedYears": 3,
+        "nominalEndDate": "2027-06-01",
+        "extendedNote": "Completed Mars & Deimos flyby in March 2025; arriving at Didymos–Dimorphos in December 2026!",
+        "disposition": "Arriving at Didymos–Dimorphos binary asteroid system (Dec 2026)"
+      },
+      "hardware": {
+        "massKg": 1128,
+        "powerSource": "Two 5-meter solar wings",
+        "instruments": ["AFC Cameras", "HyperScout-H", "TIRI (JAXA)", "PALT Lidar", "Juventas CubeSat", "Milani CubeSat"]
+      },
+      "identifiers": { "horizonsId": "-91", "cosparId": "2024-180A", "noradId": "61447", "nssdcaId": "2024-180A" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2461000.5,
+        "a": 1.644,
+        "e": 0.384,
+        "i": 3.41,
+        "om": 73.2,
+        "w": 319.3,
+        "ma": 305.0,
+        "periodDays": 770.2
+      },
+      "milestones": [
+        { "date": "2024-10-07", "phase": "launch", "title": "Falcon 9 Launch", "description": "Launched cleanly on an interplanetary Mars-assist trajectory." },
+        { "date": "2025-03-12", "phase": "flyby", "title": "Mars & Deimos Gravity Assist", "description": "Passed 300 km from Deimos while testing science cameras." },
+        { "date": "2026-12-28", "phase": "orbit", "title": "Didymos–Dimorphos Arrival", "description": "Begins 6-month crime-scene survey of DART's kinetic deflection." },
+        { "date": "2027-05-31", "phase": "disposition", "title": "CubeSat Landings & Mission End", "description": "Juventas attempts landing on Dimorphos." }
+      ],
+      "sources": [
+        { "label": "ESA Hera Mission", "url": "https://www.esa.int/Space_Safety/Hera" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "euclid",
+      "name": "Euclid Space Telescope",
+      "shortName": "Euclid",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["ESA", "NASA"],
+      "primaryNation": "Europe",
+      "nations": ["Europe", "USA"],
+      "targetBody": "Sun-Earth L2",
+      "targetBodyId": "earth",
+      "summary": "ESA's wide-field dark-universe surveyor at Sun-Earth L2, creating the largest 3D map of billions of galaxies to probe dark energy and dark matter.",
+      "objectives": [
+        "Map the geometry of the dark universe across one-third of the entire sky",
+        "Measure weak gravitational lensing of 1.5 billion galaxies out to 10 billion light-years",
+        "Test whether general relativity holds at cosmological scales"
+      ],
+      "launch": {
+        "date": "2023-07-01T15:12:00Z",
+        "provider": "SpaceX",
+        "vehicle": "Falcon 9 Block 5",
+        "site": "Cape Canaveral SLC-40"
+      },
+      "lifetime": {
+        "expectedYears": 6,
+        "nominalEndDate": "2029-12-31",
+        "extendedNote": "6-year wide survey in full swing from Sun-Earth L2 with crisp wide-field imaging.",
+        "disposition": "Active cosmological survey at Sun-Earth L2"
+      },
+      "hardware": {
+        "massKg": 2100,
+        "powerSource": "Solar array / sunshield panel",
+        "instruments": ["VIS 600-MP Optical Imager", "NISP Near-Infrared Spectrometer & Photometer"]
+      },
+      "identifiers": { "horizonsId": "-680", "cosparId": "2023-092A", "noradId": "57219", "nssdcaId": "2023-092A" },
+      "ephemeris": {
+        "model": "lagrange",
+        "parentBody": "earth",
+        "lagrangePoint": "L2",
+        "haloRadiusKm": 650000,
+        "haloPeriodDays": 180,
+        "i": 22,
+        "phaseOffsetDeg": 135
+      },
+      "milestones": [
+        { "date": "2023-07-01", "phase": "launch", "title": "Falcon 9 Launch", "description": "Departed directly toward Sun-Earth L2." },
+        { "date": "2023-07-28", "phase": "orbit", "title": "L2 Halo Orbit Insertion", "description": "Joined JWST and Gaia in the L2 cold dark-sky sanctuary." },
+        { "date": "2024-02-14", "phase": "science", "title": "6-Year Cosmological Survey Begins", "description": "Systematic deep and wide mapping of the extragalactic sky." },
+        { "date": "2029-12-31", "phase": "disposition", "title": "Nominal Survey Complete", "description": "Complete 3D dark-matter cosmic web catalog." }
+      ],
+      "sources": [
+        { "label": "ESA Euclid", "url": "https://www.esa.int/Science_Exploration/Space_Science/Euclid" }
+      ],
+      "accentColor": "#60a5fa"
+    },
+    {
+      "id": "aditya-l1",
+      "name": "Aditya-L1",
+      "shortName": "Aditya-L1",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["ISRO"],
+      "primaryNation": "India",
+      "nations": ["India"],
+      "targetBody": "Sun-Earth L1",
+      "targetBodyId": "earth",
+      "summary": "India's first dedicated space-based solar observatory, maintaining an uninterrupted view of the Sun from a Sun-Earth L1 halo orbit.",
+      "objectives": [
+        "Continuously observe the solar photosphere, chromosphere, and corona without eclipses",
+        "Monitor coronal mass ejections and solar flares to forecast space weather",
+        "Sample solar wind particles and interplanetary magnetic fields in situ at L1"
+      ],
+      "launch": {
+        "date": "2023-09-02T06:20:00Z",
+        "provider": "ISRO",
+        "vehicle": "PSLV-XL (C57)",
+        "site": "Satish Dhawan Space Centre, Sriharikota, India"
+      },
+      "lifetime": {
+        "expectedYears": 5,
+        "nominalEndDate": "2028-09-02",
+        "extendedNote": "Entered L1 halo orbit in January 2024; all seven solar & particle payloads delivering continuous space-weather telemetry.",
+        "disposition": "Active solar science in Sun-Earth L1 halo orbit"
+      },
+      "hardware": {
+        "massKg": 1480,
+        "powerSource": "Two solar panels (1.2 kW)",
+        "instruments": ["VELC Coronagraph", "SUIT UV Imager", "SoLEXS", "HEL1OS", "ASPEX", "PAPA", "Magnetometer"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2023-132A", "noradId": "57754", "nssdcaId": "2023-132A" },
+      "ephemeris": {
+        "model": "lagrange",
+        "parentBody": "earth",
+        "lagrangePoint": "L1",
+        "haloRadiusKm": 600000,
+        "haloPeriodDays": 178,
+        "i": 18,
+        "phaseOffsetDeg": 45
+      },
+      "milestones": [
+        { "date": "2023-09-02", "phase": "launch", "title": "PSLV-XL Launch", "description": "India's first mission to a Sun-Earth Lagrange point." },
+        { "date": "2024-01-06", "phase": "orbit", "title": "Sun-Earth L1 Halo Insertion", "description": "Stationed ~1.5 million km sunward of Earth." },
+        { "date": "2024-05-11", "phase": "science", "title": "G5 Geomagnetic Superstorm Captured", "description": "Recorded intense X-class solar flares and coronal mass ejections." },
+        { "date": "2028-09-02", "phase": "disposition", "title": "Nominal 5-Year Milestone", "description": "Station-keeping fuel supports extended solar-cycle monitoring." }
+      ],
+      "sources": [
+        { "label": "ISRO Aditya-L1", "url": "https://www.isro.gov.in/Aditya_L1.html" }
+      ],
+      "accentColor": "#ffb347"
+    },
+    {
+      "id": "spektr-rg",
+      "name": "Spektr-RG (SRG)",
+      "shortName": "Spektr-RG",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["Roscosmos", "DLR"],
+      "primaryNation": "Russia",
+      "nations": ["Russia", "Germany"],
+      "targetBody": "Sun-Earth L2",
+      "targetBodyId": "earth",
+      "summary": "High-energy X-ray astrophysics observatory at Sun-Earth L2 conducting deep all-sky surveys of galaxy clusters, black holes, and neutron stars.",
+      "objectives": [
+        "Map hundreds of thousands of galaxy clusters and millions of supermassive black holes in X-rays",
+        "Operate ART-XC hard X-ray grazing-incidence telescope across the full sky",
+        "Study dark energy via the growth of massive cosmic structure"
+      ],
+      "launch": {
+        "date": "2019-07-13T12:30:57Z",
+        "provider": "Roscosmos",
+        "vehicle": "Proton-M / Block DM-03",
+        "site": "Baikonur Cosmodrome, Site 81/24"
+      },
+      "lifetime": {
+        "expectedYears": 6.5,
+        "nominalEndDate": "2026-01-13",
+        "extendedNote": "ART-XC continues active hard X-ray survey and pointed observations in extended mission at L2.",
+        "disposition": "Active hard X-ray astrophysics operations at Sun-Earth L2"
+      },
+      "hardware": {
+        "massKg": 2712,
+        "powerSource": "Two solar arrays",
+        "instruments": ["ART-XC (IKI/Roscosmos)", "eROSITA (MPE/DLR, safe mode since 2022)"]
+      },
+      "identifiers": { "horizonsId": "-542", "cosparId": "2019-040A", "noradId": "44432", "nssdcaId": "2019-040A" },
+      "ephemeris": {
+        "model": "lagrange",
+        "parentBody": "earth",
+        "lagrangePoint": "L2",
+        "haloRadiusKm": 750000,
+        "haloPeriodDays": 180,
+        "i": 25,
+        "phaseOffsetDeg": 255
+      },
+      "milestones": [
+        { "date": "2019-07-13", "phase": "launch", "title": "Proton-M Launch", "description": "Launched toward Sun-Earth L2." },
+        { "date": "2019-10-21", "phase": "orbit", "title": "L2 Halo Orbit Achieved", "description": "First Russian space observatory stationed at L2." },
+        { "date": "2024-01-31", "phase": "science", "title": "All-Sky X-Ray Catalog Release", "description": "Published nearly 1 million cosmic X-ray sources." }
+      ],
+      "sources": [
+        { "label": "IKI SRG Portal", "url": "https://srg.iki.rssi.ru/" }
+      ],
+      "accentColor": "#c084fc"
+    },
+    {
+      "id": "xrism",
+      "name": "XRISM (X-Ray Imaging & Spectroscopy Mission)",
+      "shortName": "XRISM",
+      "objectClass": "spacecraft",
+      "category": "telescope",
+      "status": "active",
+      "agencies": ["JAXA", "NASA", "ESA"],
+      "primaryNation": "Japan",
+      "nations": ["Japan", "USA", "Europe"],
+      "targetBody": "Earth (LEO)",
+      "targetBodyId": "earth",
+      "summary": "JAXA-led next-generation X-ray space observatory using a cryogenic microcalorimeter (Resolve) cooled to 50 millikelvin to dissect supernovae and black hole winds.",
+      "objectives": [
+        "Measure plasma velocities and chemical abundances in galaxy clusters and supernova remnants",
+        "Probe spacetime distortion and relativistic iron lines around supermassive black holes",
+        "Deliver 30x sharper X-ray spectral resolution than prior CCD instruments"
+      ],
+      "launch": {
+        "date": "2023-09-06T23:42:11Z",
+        "provider": "Mitsubishi Heavy Industries / JAXA",
+        "vehicle": "H-IIA 202 (F47)",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 3,
+        "nominalEndDate": "2026-09-06",
+        "extendedNote": "Resolve microcalorimeter delivering breakthrough high-energy X-ray spectra; mechanical cryocoolers enable operations beyond helium boil-off.",
+        "disposition": "Active LEO astrophysics operations"
+      },
+      "hardware": {
+        "massKg": 2300,
+        "powerSource": "Solar arrays + 50 mK liquid-He/cryocooler dewar",
+        "instruments": ["Resolve Microcalorimeter", "Xtend Wide-Field X-Ray Imager"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2023-137A", "noradId": "57800", "nssdcaId": "2023-137A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "earth",
+        "a": 6928,
+        "e": 0.0008,
+        "i": 31.0,
+        "om": 235,
+        "w": 110,
+        "ma": 190,
+        "periodDays": 0.0664,
+        "visualOrbitRadius": 1.48
+      },
+      "milestones": [
+        { "date": "2023-09-06", "phase": "launch", "title": "Dual Launch with SLIM", "description": "Launched aboard H-IIA from Tanegashima alongside the SLIM lunar lander." },
+        { "date": "2024-01-05", "phase": "science", "title": "First Light: N132D & Abell 2319", "description": "Revealed ultra-sharp elemental X-ray emission lines in supernova remnant N132D." },
+        { "date": "2026-09-06", "phase": "extended", "title": "Extended Cryocooler Phase", "description": "Continues deep spectral observations of extreme cosmic environments." }
+      ],
+      "sources": [
+        { "label": "JAXA XRISM", "url": "https://xrism.isas.jaxa.jp/en/" }
+      ],
+      "accentColor": "#fb923c"
+    },
+    {
+      "id": "change-4",
+      "name": "Chang'e-4 & Yutu-2",
+      "shortName": "Chang'e-4",
+      "objectClass": "spacecraft",
+      "category": "rover",
+      "status": "active",
+      "agencies": ["CNSA"],
+      "primaryNation": "China",
+      "nations": ["China"],
+      "targetBody": "Moon (Far Side)",
+      "targetBodyId": "moon",
+      "summary": "First spacecraft in history to soft-land on the far side of the Moon; its Yutu-2 rover holds the record as the longest-operating lunar rover ever.",
+      "objectives": [
+        "Explore Von Kármán crater within the ancient South Pole–Aitken impact basin",
+        "Conduct radio-quiet low-frequency astronomical observations shielded from Earth's radio noise",
+        "Probe lunar far-side subsurface stratigraphy with ground-penetrating radar"
+      ],
+      "launch": {
+        "date": "2018-12-07T18:23:00Z",
+        "provider": "CASC / CNSA",
+        "vehicle": "Long March 3B",
+        "site": "Xichang Satellite Launch Center, China"
+      },
+      "lifetime": {
+        "expectedYears": 1,
+        "nominalEndDate": "2020-01-03",
+        "extendedNote": "Yutu-2 designed for 3 months — still waking up each lunar day after nearly 8 years on the far side!",
+        "disposition": "Active lunar far-side lander & rover in Von Kármán crater"
+      },
+      "hardware": {
+        "massKg": 3780,
+        "powerSource": "Solar panels + Radioisotope Heater Units (RHUs)",
+        "instruments": ["LND (DLR)", "ASAN (Sweden)", "NCLE (Netherlands)", "VNIS", "LPR Radar", "PCAM"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2018-103A", "noradId": "43847", "nssdcaId": "2018-103A" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "moon",
+        "latDeg": -45.46,
+        "lonDeg": 177.59,
+        "siteName": "Von Kármán Crater (Far Side)"
+      },
+      "milestones": [
+        { "date": "2018-12-07", "phase": "launch", "title": "Long March 3B Launch", "description": "Departed for lunar orbit using Queqiao relay at Earth-Moon L2." },
+        { "date": "2019-01-03", "phase": "landing", "title": "First Lunar Far-Side Landing", "description": "Touched down in Von Kármán crater and rolled out Yutu-2." },
+        { "date": "2019-05-15", "phase": "science", "title": "Lunar Mantle Minerals Detected", "description": "Yutu-2 VNIS identified deep olivine/pyroxene impact ejecta." },
+        { "date": "2026-01-03", "phase": "extended", "title": "7+ Years on the Far Side", "description": "Record-shattering lunar surface longevity." }
+      ],
+      "sources": [
+        { "label": "CNSA Lunar Exploration", "url": "https://www.cnsa.gov.cn/english/" }
+      ],
+      "accentColor": "#ff5e6c"
+    },
+    {
+      "id": "change-6",
+      "name": "Chang'e-6",
+      "shortName": "Chang'e-6",
+      "objectClass": "spacecraft",
+      "category": "sample_return",
+      "status": "completed",
+      "agencies": ["CNSA", "ESA", "CNES"],
+      "primaryNation": "China",
+      "nations": ["China", "Europe", "France", "Pakistan"],
+      "targetBody": "Moon (Apollo Basin)",
+      "targetBodyId": "moon",
+      "summary": "Historic first sample return from the far side of the Moon — delivering 1,935.3 grams of ancient basalt and highland regolith to Earth in June 2024.",
+      "objectives": [
+        "Drill and scoop ~2 kg of regolith from Apollo crater inside the South Pole–Aitken Basin",
+        "Investigate why the lunar far side has thicker crust and far less volcanism than the near side",
+        "Operate international payloads (French DORN radon detector, ESA NILS negative ion detector, ICUBE-Q)"
+      ],
+      "launch": {
+        "date": "2024-05-03T09:27:29Z",
+        "provider": "CASC / CNSA",
+        "vehicle": "Long March 5 (Y8)",
+        "site": "Wenchang Space Launch Site, Hainan"
+      },
+      "lifetime": {
+        "expectedYears": 0.15,
+        "nominalEndDate": "2024-06-25",
+        "extendedNote": "Primary 53-day sample return completed flawlessly; orbiter subsequently redirected to Sun-Earth L2 for extended tests.",
+        "disposition": "Sample capsule returned to Inner Mongolia (1,935.3 g); lander remains in Apollo Basin"
+      },
+      "hardware": {
+        "massKg": 8350,
+        "powerSource": "Solar panels + batteries",
+        "instruments": ["Drilling & Scoop Sampler", "Jinchan Mini-Rover", "DORN (CNES)", "NILS (ESA)", "Lunar Penetrating Radar"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2024-083A", "noradId": "59651", "nssdcaId": "2024-083A" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "moon",
+        "latDeg": -41.64,
+        "lonDeg": -153.99,
+        "siteName": "Apollo Basin (Far Side)"
+      },
+      "milestones": [
+        { "date": "2024-05-03", "phase": "launch", "title": "Long March 5 Launch", "description": "Four-module stack launched cleanly from Wenchang." },
+        { "date": "2024-06-01", "phase": "landing", "title": "Apollo Basin Touchdown", "description": "Landed on the lunar far side with Queqiao-2 comms relay." },
+        { "date": "2024-06-03", "phase": "sample", "title": "Far-Side Liftoff & Lunar Orbit Docking", "description": "Ascender launched from the far side and docked autonomously in lunar orbit." },
+        { "date": "2024-06-25", "phase": "disposition", "title": "1,935.3 g Returned to Earth", "description": "First far-side lunar rocks ever delivered to Earth laboratories." }
+      ],
+      "sources": [
+        { "label": "CNSA Chang'e-6", "url": "https://www.cnsa.gov.cn/english/" }
+      ],
+      "accentColor": "#f43f5e"
+    },
+    {
+      "id": "queqiao-2",
+      "name": "Queqiao-2 Relay Satellite",
+      "shortName": "Queqiao-2",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["CNSA"],
+      "primaryNation": "China",
+      "nations": ["China"],
+      "targetBody": "Moon (Frozen Elliptical Orbit)",
+      "targetBodyId": "moon",
+      "summary": "China's lunar south-pole and far-side communications hub in a highly inclined 24-hour frozen orbit, supporting Chang'e-4, Chang'e-6, and upcoming Chang'e-7/8.",
+      "objectives": [
+        "Provide continuous Earth–Moon far-side and south-pole telemetry relay via 4.2 m parabolic dish",
+        "Perform extreme-UV imaging of Earth's plasmasphere and lunar VLBI radio astronomy",
+        "Serve as communications backbone for the International Lunar Research Station precursors"
+      ],
+      "launch": {
+        "date": "2024-03-20T00:31:00Z",
+        "provider": "CASC / CNSA",
+        "vehicle": "Long March 8 (Y3)",
+        "site": "Wenchang Space Launch Site, Hainan"
+      },
+      "lifetime": {
+        "expectedYears": 8,
+        "nominalEndDate": "2032-03-20",
+        "extendedNote": "Low-propellant frozen elliptical orbit provides 16+ hours/day line-of-sight over the lunar south pole.",
+        "disposition": "Active lunar communications relay & science orbiter"
+      },
+      "hardware": {
+        "massKg": 1200,
+        "powerSource": "Two solar wings",
+        "instruments": ["4.2 m Umbrella Parabolic Antenna", "EUV Camera", "Array Neutral Atom Imager", "VLBI Experiment"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2024-051A", "noradId": "59283", "nssdcaId": "2024-051A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "moon",
+        "a": 8600,
+        "e": 0.72,
+        "i": 54.8,
+        "om": 210,
+        "w": 90,
+        "ma": 40,
+        "periodDays": 1.0,
+        "visualOrbitRadius": 0.85
+      },
+      "milestones": [
+        { "date": "2024-03-20", "phase": "launch", "title": "Long March 8 Launch", "description": "Launched alongside Tiandu-1 & 2 lunar navigation demonstrators." },
+        { "date": "2024-04-02", "phase": "orbit", "title": "Frozen Lunar Orbit Insertion", "description": "Established 200 × 16,000 km inclined elliptical relay orbit." },
+        { "date": "2024-06-01", "phase": "science", "title": "Relayed Chang'e-6 Landing", "description": "Enabled live command and sampling on the lunar far side." }
+      ],
+      "sources": [
+        { "label": "CNSA Queqiao-2", "url": "https://www.cnsa.gov.cn/english/" }
+      ],
+      "accentColor": "#fb7185"
+    },
+    {
+      "id": "lro",
+      "name": "Lunar Reconnaissance Orbiter",
+      "shortName": "LRO",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["NASA"],
+      "primaryNation": "USA",
+      "nations": ["USA"],
+      "targetBody": "Moon",
+      "targetBodyId": "moon",
+      "summary": "NASA's 17-year veteran lunar cartographer mapping the Moon at 50 cm resolution, identifying south-pole water ice, and imaging landing sites for Artemis and international missions.",
+      "objectives": [
+        "Produce global high-resolution topography, lighting, and thermal maps of the Moon",
+        "Locate water-ice deposits inside permanently shadowed polar craters",
+        "Scout landing sites for Artemis, CLPS, and international lunar landers"
+      ],
+      "launch": {
+        "date": "2009-06-18T21:32:00Z",
+        "provider": "United Launch Alliance",
+        "vehicle": "Atlas V 401",
+        "site": "Cape Canaveral SLC-41"
+      },
+      "lifetime": {
+        "expectedYears": 1,
+        "nominalEndDate": "2010-09-15",
+        "extendedNote": "Over 17 years in lunar orbit — still imaging new impact craters and recent international landing sites (SLIM, Chang'e-6, Chandrayaan-3).",
+        "disposition": "Active elliptical polar lunar science orbit"
+      },
+      "hardware": {
+        "massKg": 1916,
+        "powerSource": "Solar array (1.85 kW)",
+        "instruments": ["LROC", "LOLA Laser Altimeter", "Diviner", "LAMP", "LEND", "CRaTER", "Mini-RF"]
+      },
+      "identifiers": { "horizonsId": "-85", "cosparId": "2009-031A", "noradId": "35315", "nssdcaId": "2009-031A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "moon",
+        "a": 1835,
+        "e": 0.04,
+        "i": 89.5,
+        "om": 45,
+        "w": 270,
+        "ma": 150,
+        "periodDays": 0.083,
+        "visualOrbitRadius": 0.52
+      },
+      "milestones": [
+        { "date": "2009-06-18", "phase": "launch", "title": "Launch with LCROSS", "description": "Departed Cape Canaveral to scout the Moon for human return." },
+        { "date": "2009-06-23", "phase": "orbit", "title": "Lunar Orbit Insertion", "description": "Entered polar mapping orbit." },
+        { "date": "2011-09-06", "phase": "science", "title": "Imaged Apollo Landing Tracks", "description": "Low-altitude pass resolved rover tracks and footprints from orbit." },
+        { "date": "2026-06-23", "phase": "extended", "title": "17 Years Orbiting the Moon", "description": "Remains the gold standard for Artemis south-pole site planning." }
+      ],
+      "sources": [
+        { "label": "NASA LRO", "url": "https://science.nasa.gov/mission/lro/" }
+      ],
+      "accentColor": "#60a5fa"
+    },
+    {
+      "id": "slim",
+      "name": "SLIM (Smart Lander for Investigating Moon)",
+      "shortName": "SLIM",
+      "objectClass": "spacecraft",
+      "category": "lander",
+      "status": "completed",
+      "agencies": ["JAXA"],
+      "primaryNation": "Japan",
+      "nations": ["Japan"],
+      "targetBody": "Moon (Shioli Crater)",
+      "targetBodyId": "moon",
+      "summary": "Japan's 'Moon Sniper' — achieving the most accurate planetary touchdown in history (~55 m precision) and surviving three frigid lunar nights despite landing nose-down.",
+      "objectives": [
+        "Demonstrate <100 m pinpoint vision-based autonomous lunar landing ('land where we want')",
+        "Analyze lunar mantle olivine rocks exposed on the slope of Shioli crater",
+        "Deploy autonomous hopping/transformable micro-rovers LEV-1 and LEV-2 (Sora-Q)"
+      ],
+      "launch": {
+        "date": "2023-09-06T23:42:11Z",
+        "provider": "Mitsubishi Heavy Industries / JAXA",
+        "vehicle": "H-IIA 202",
+        "site": "Tanegashima Space Center, Japan"
+      },
+      "lifetime": {
+        "expectedYears": 0.1,
+        "nominalEndDate": "2024-02-01",
+        "extendedNote": "Not designed to survive a single -130 °C lunar night, yet revived three times before official end of operations in August 2024.",
+        "disposition": "Completed surface mission on Shioli Crater rim"
+      },
+      "hardware": {
+        "massKg": 590,
+        "powerSource": "Thin-film flexible solar cells",
+        "instruments": ["Multi-Band Camera (MBC)", "LEV-1 Hopper", "LEV-2 (Sora-Q) Micro-Rover", "LRA"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2023-137D", "noradId": "57803", "nssdcaId": "2023-137D" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "moon",
+        "latDeg": -13.32,
+        "lonDeg": 25.25,
+        "siteName": "Shioli Crater, Mare Nectaris"
+      },
+      "milestones": [
+        { "date": "2023-09-06", "phase": "launch", "title": "Launched with XRISM", "description": "Flew fuel-efficient ballistic transfer to lunar orbit." },
+        { "date": "2024-01-19", "phase": "landing", "title": "Pinpoint Touchdown (55 m)", "description": "Made Japan the 5th nation to soft-land on the Moon; LEV-2 photographed SLIM." },
+        { "date": "2024-04-23", "phase": "extended", "title": "Survived 3rd Lunar Night", "description": "Shocked engineers by waking up repeatedly after -130 °C nights." },
+        { "date": "2024-08-23", "phase": "disposition", "title": "Mission Officially Concluded", "description": "Achieved all primary and extended technology/science objectives." }
+      ],
+      "sources": [
+        { "label": "JAXA SLIM", "url": "https://global.jaxa.jp/projects/sas/slim/" }
+      ],
+      "accentColor": "#ff8f5e"
+    },
+    {
+      "id": "chandrayaan-3",
+      "name": "Chandrayaan-3 (Vikram & Pragyan)",
+      "shortName": "Chandrayaan-3",
+      "objectClass": "spacecraft",
+      "category": "lander",
+      "status": "completed",
+      "agencies": ["ISRO"],
+      "primaryNation": "India",
+      "nations": ["India"],
+      "targetBody": "Moon (Statio Shiv Shakti)",
+      "targetBodyId": "moon",
+      "summary": "India's triumphant lunar lander & rover — the first mission to touch down in the Moon's high-latitude south polar region (69.3°S), even executing a bonus hop experiment.",
+      "objectives": [
+        "Demonstrate safe end-to-end soft landing and roving near the lunar south pole",
+        "Measure in-situ elemental composition (confirming sulfur and magma-ocean anorthosite) and regolith thermophysics",
+        "Demonstrate lunar surface hop & propulsion-module return to Earth orbit"
+      ],
+      "launch": {
+        "date": "2023-07-14T09:05:17Z",
+        "provider": "ISRO",
+        "vehicle": "LVM3-M4",
+        "site": "Satish Dhawan Space Centre, Sriharikota"
+      },
+      "lifetime": {
+        "expectedYears": 0.04,
+        "nominalEndDate": "2023-09-04",
+        "extendedNote": "Completed full lunar day of surface science + 40 cm hop test; propulsion module returned to high Earth orbit for Earth-as-exoplanet science.",
+        "disposition": "Completed surface mission at Statio Shiv Shakti (69.37°S)"
+      },
+      "hardware": {
+        "massKg": 3900,
+        "powerSource": "Solar panels",
+        "instruments": ["ChaSTE", "ILSA Seismometer", "RAMBHA-LP", "APXS", "LIBS", "SHAPE (Propulsion Module)"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2023-098A", "noradId": "57320", "nssdcaId": "2023-098A" },
+      "ephemeris": {
+        "model": "surface",
+        "parentBody": "moon",
+        "latDeg": -69.37,
+        "lonDeg": 32.32,
+        "siteName": "Statio Shiv Shakti (South Polar Region)"
+      },
+      "milestones": [
+        { "date": "2023-07-14", "phase": "launch", "title": "LVM3-M4 Launch", "description": "Launched cleanly from Sriharikota." },
+        { "date": "2023-08-23", "phase": "landing", "title": "First South-Polar Soft Landing", "description": "Made India the 4th nation to soft-land on the Moon and 1st near the south pole." },
+        { "date": "2023-09-03", "phase": "science", "title": "Vikram Hop Experiment", "description": "Fired engines to hop 40 cm off the Moon, validating future sample-return liftoff." },
+        { "date": "2023-11-22", "phase": "extended", "title": "Propulsion Module Earth Return", "description": "Bonus gravity-assist return of propulsion module to high Earth orbit." }
+      ],
+      "sources": [
+        { "label": "ISRO Chandrayaan-3", "url": "https://www.isro.gov.in/Chandrayaan3.html" }
+      ],
+      "accentColor": "#ffb347"
+    },
+    {
+      "id": "chandrayaan-2-orbiter",
+      "name": "Chandrayaan-2 Orbiter",
+      "shortName": "Chandrayaan-2",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["ISRO"],
+      "primaryNation": "India",
+      "nations": ["India"],
+      "targetBody": "Moon",
+      "targetBodyId": "moon",
+      "summary": "ISRO's high-resolution lunar polar orbiter boasting the sharpest camera currently orbiting the Moon (25 cm OHRC) and mapping polar water-ice signatures with dual-frequency radar.",
+      "objectives": [
+        "Map lunar mineralogy, hydroxyl/water-ice distribution, and sodium exosphere",
+        "Capture 25 cm optical imagery of lunar craters and international landing sites",
+        "Provide communications backup for Chandrayaan-3 and future lunar missions"
+      ],
+      "launch": {
+        "date": "2019-07-22T09:13:12Z",
+        "provider": "ISRO",
+        "vehicle": "LVM3-M1",
+        "site": "Satish Dhawan Space Centre, Sriharikota"
+      },
+      "lifetime": {
+        "expectedYears": 1,
+        "nominalEndDate": "2020-08-20",
+        "extendedNote": "Precise launch saved propellant for 7+ years of active 100 km polar lunar operations.",
+        "disposition": "Active 100 km polar lunar science orbit"
+      },
+      "hardware": {
+        "massKg": 2379,
+        "powerSource": "Solar array (1 kW)",
+        "instruments": ["OHRC (25 cm)", "TMC-2", "IIRS", "DFSAR Dual-Frequency Radar", "CLASS", "XSM", "CHACE-2"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2019-042A", "noradId": "44441", "nssdcaId": "2019-042A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "moon",
+        "a": 1837,
+        "e": 0.002,
+        "i": 90.0,
+        "om": 165,
+        "w": 90,
+        "ma": 20,
+        "periodDays": 0.082,
+        "visualOrbitRadius": 0.58
+      },
+      "milestones": [
+        { "date": "2019-07-22", "phase": "launch", "title": "LVM3-M1 Launch", "description": "Carried orbiter, Vikram lander, and Pragyan rover." },
+        { "date": "2019-08-20", "phase": "orbit", "title": "Lunar Orbit Insertion", "description": "Orbiter settled cleanly into 100 km polar science orbit." },
+        { "date": "2021-08-20", "phase": "science", "title": "Unambiguous H2O & OH Mapping", "description": "IIRS separated molecular water from hydroxyl across sunlit latitudes." }
+      ],
+      "sources": [
+        { "label": "ISRO Chandrayaan-2", "url": "https://www.isro.gov.in/Chandrayaan_2.html" }
+      ],
+      "accentColor": "#f59e0b"
+    },
+    {
+      "id": "danuri",
+      "name": "Danuri (Korea Pathfinder Lunar Orbiter)",
+      "shortName": "Danuri",
+      "objectClass": "spacecraft",
+      "category": "orbiter",
+      "status": "active",
+      "agencies": ["KARI", "NASA"],
+      "primaryNation": "South Korea",
+      "nations": ["South Korea", "USA"],
+      "targetBody": "Moon",
+      "targetBodyId": "moon",
+      "summary": "South Korea's first deep-space mission — peering inside the Moon's pitch-black permanently shadowed craters with NASA's ultra-sensitive ShadowCam.",
+      "objectives": [
+        "Image permanently shadowed lunar polar craters (200x more sensitive than LROC) via ShadowCam",
+        "Measure lunar magnetic anomalies, polarized regolith grain size, and gamma-ray element maps",
+        "Test Disruption-Tolerant Networking (deep-space internet) from lunar orbit"
+      ],
+      "launch": {
+        "date": "2022-08-04T23:08:48Z",
+        "provider": "SpaceX",
+        "vehicle": "Falcon 9 Block 5",
+        "site": "Cape Canaveral SLC-40"
+      },
+      "lifetime": {
+        "expectedYears": 1,
+        "nominalEndDate": "2023-12-31",
+        "extendedNote": "Low-energy ballistic transfer saved enough propellant for extended science through 2027.",
+        "disposition": "Active low-altitude polar lunar orbit"
+      },
+      "hardware": {
+        "massKg": 678,
+        "powerSource": "Two solar wings (760 W)",
+        "instruments": ["LUTI", "PolCam", "KMAG", "KGRS", "DTNPL", "ShadowCam (NASA)"]
+      },
+      "identifiers": { "horizonsId": "-155", "cosparId": "2022-094A", "noradId": "53365", "nssdcaId": "2022-094A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "moon",
+        "a": 1837,
+        "e": 0.003,
+        "i": 89.8,
+        "om": 290,
+        "w": 180,
+        "ma": 270,
+        "periodDays": 0.082,
+        "visualOrbitRadius": 0.64
+      },
+      "milestones": [
+        { "date": "2022-08-04", "phase": "launch", "title": "Falcon 9 Launch", "description": "South Korea's maiden deep-space spacecraft entered ballistic lunar transfer." },
+        { "date": "2022-12-16", "phase": "orbit", "title": "Lunar Orbit Insertion", "description": "Entered 100 km polar orbit, making South Korea the 7th lunar-orbiter nation." },
+        { "date": "2023-01-09", "phase": "science", "title": "First ShadowCam Polar Views", "description": "Illuminated Shackleton Crater's floor using faint Earthshine & wall bounce." },
+        { "date": "2025-02-01", "phase": "extended", "title": "Low-Altitude 60 km Extended Science", "description": "Lowered orbit for ultra-sharp magnetic and gamma-ray scans." }
+      ],
+      "sources": [
+        { "label": "KARI Danuri", "url": "https://www.kari.re.kr/eng/" }
+      ],
+      "accentColor": "#818cf8"
+    },
+    {
+      "id": "iss",
+      "name": "International Space Station",
+      "shortName": "ISS",
+      "objectClass": "station",
+      "category": "station",
+      "status": "active",
+      "agencies": ["NASA", "Roscosmos", "ESA", "JAXA", "CSA"],
+      "primaryNation": "USA",
+      "nations": ["USA", "Russia", "Europe", "Japan", "Canada"],
+      "targetBody": "Earth (LEO)",
+      "targetBodyId": "earth",
+      "summary": "Humanity's largest orbital laboratory — continuously inhabited since November 2000, hosting microgravity biology, physics, Earth observation, and astrophysics instruments.",
+      "objectives": [
+        "Conduct long-duration human physiology research for future Moon and Mars voyages",
+        "Host external astrophysical payloads (AMS-02 dark matter detector, NICER neutron star telescope)",
+        "Serve as international orbital testbed for life support and robotics"
+      ],
+      "launch": {
+        "date": "1998-11-20T06:40:00Z",
+        "provider": "Roscosmos / NASA",
+        "vehicle": "Proton-K (Zarya) + Space Shuttle Assembly",
+        "site": "Baikonur Cosmodrome / Kennedy Space Center"
+      },
+      "lifetime": {
+        "expectedYears": 15,
+        "nominalEndDate": "2015-11-20",
+        "extendedNote": "Partners committed through 2030; SpaceX contracted to build US Deorbit Vehicle for controlled Pacific splashdown.",
+        "disposition": "Active crewed orbital lab; planned controlled deorbit ~2030–2031"
+      },
+      "hardware": {
+        "massKg": 450000,
+        "powerSource": "8x Solar Array Wings + iROSA upgrades (~240 kW)",
+        "instruments": ["AMS-02", "NICER", "ECOSTRESS", "EMIT", "Cold Atom Lab", "Kibo Exposed Facility", "Columbus Lab"]
+      },
+      "identifiers": { "horizonsId": "-125544", "cosparId": "1998-067A", "noradId": "25544", "nssdcaId": "1998-067A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "earth",
+        "a": 6795,
+        "e": 0.0005,
+        "i": 51.64,
+        "om": 25,
+        "w": 90,
+        "ma": 15,
+        "periodDays": 0.0644,
+        "visualOrbitRadius": 1.15
+      },
+      "milestones": [
+        { "date": "1998-11-20", "phase": "launch", "title": "Zarya Module Launch", "description": "First structural element of the ISS launched into orbit." },
+        { "date": "2000-11-02", "phase": "science", "title": "Expedition 1 Arrives", "description": "Began uninterrupted human presence in Low Earth Orbit." },
+        { "date": "2011-05-19", "phase": "deployment", "title": "AMS-02 Installed", "description": "Alpha Magnetic Spectrometer began measuring billions of cosmic rays." },
+        { "date": "2030-12-31", "phase": "disposition", "title": "Planned Controlled Deorbit", "description": "Transitioning LEO research to commercial space stations." }
+      ],
+      "sources": [
+        { "label": "NASA ISS", "url": "https://www.nasa.gov/international-space-station/" }
+      ],
+      "accentColor": "#38bdf8"
+    },
+    {
+      "id": "tiangong",
+      "name": "Tiangong Space Station",
+      "shortName": "Tiangong",
+      "objectClass": "station",
+      "category": "station",
+      "status": "active",
+      "agencies": ["CMSA", "CNSA"],
+      "primaryNation": "China",
+      "nations": ["China"],
+      "targetBody": "Earth (LEO)",
+      "targetBodyId": "earth",
+      "summary": "China's permanently crewed T-shaped modular orbital laboratory (Tianhe, Wentian, Mengtian) conducting microgravity science, cold-atom clocks, and co-orbital telescope prep.",
+      "objectives": [
+        "Operate 25+ internal science racks across fluid physics, combustion, materials, and space medicine",
+        "Test ultra-precise cold-atom optical clocks in microgravity",
+        "Support future co-orbital docking and servicing of the Xuntian Space Telescope"
+      ],
+      "launch": {
+        "date": "2021-04-29T03:23:15Z",
+        "provider": "CASC / CMSA",
+        "vehicle": "Long March 5B",
+        "site": "Wenchang Space Launch Site, Hainan"
+      },
+      "lifetime": {
+        "expectedYears": 10,
+        "nominalEndDate": "2031-04-29",
+        "extendedNote": "Completed 3-module T-configuration in Nov 2022; planned expansion to 6 modules extending life past 2036.",
+        "disposition": "Active permanently crewed 3-module orbital station"
+      },
+      "hardware": {
+        "massKg": 90000,
+        "powerSource": "Flexible triple-junction GaAs solar wings (100 kW)",
+        "instruments": ["Tianhe Core", "Wentian Biology Lab", "Mengtian Physics Lab", "Cold Atom Clock", "External Exposure Platforms"]
+      },
+      "identifiers": { "horizonsId": null, "cosparId": "2021-035A", "noradId": "48274", "nssdcaId": "2021-035A" },
+      "ephemeris": {
+        "model": "planetocentric",
+        "parentBody": "earth",
+        "a": 6765,
+        "e": 0.0006,
+        "i": 41.47,
+        "om": 195,
+        "w": 15,
+        "ma": 210,
+        "periodDays": 0.064,
+        "visualOrbitRadius": 1.26
+      },
+      "milestones": [
+        { "date": "2021-04-29", "phase": "launch", "title": "Tianhe Core Module Launch", "description": "Core habitat launched aboard Long March 5B." },
+        { "date": "2022-11-03", "phase": "deployment", "title": "T-Configuration Complete", "description": "Wentian and Mengtian science labs transposed into final orbital layout." },
+        { "date": "2027-01-01", "phase": "extended", "title": "Xuntian Co-Orbital Telescope Era", "description": "Planned servicing hub for China's 2-meter wide-field space telescope." }
+      ],
+      "sources": [
+        { "label": "CMSA Tiangong", "url": "https://en.cmse.gov.cn/" }
+      ],
+      "accentColor": "#ff5e6c"
+    },
+    {
+      "id": "halley",
+      "name": "1P/Halley",
+      "shortName": "1P/Halley",
+      "objectClass": "comet",
+      "category": "comet",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Heliocentric (Retrograde)",
+      "targetBodyId": "heliocentric",
+      "summary": "Humanity's most famous periodic comet — having just rounded its 35.1 AU aphelion in December 2023 and now beginning its 38-year inbound fall toward its 2061 perihelion.",
+      "objectives": [
+        "Visited in 1986 by the international 'Halley Armada' (ESA Giotto, Soviet Vega 1/2, Japanese Suisei/Sakigake)",
+        "Parent body of the Eta Aquariid and Orionid annual meteor showers",
+        "Demonstrates extensible small-body comet tracking in Space Tracker's unified ephemeris engine"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "Orbital period ~75.3 years; passed aphelion at 35.14 AU in December 2023 and is now heading back inward.",
+        "disposition": "Natural retrograde periodic comet (next perihelion: July 28, 2061)"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 11.0,
+        "powerSource": "Solar sublimation (active inside ~5 AU)",
+        "instruments": ["15 × 8 km peanut-shaped icy/carbonaceous nucleus"]
+      },
+      "identifiers": { "horizonsId": "90000030", "cosparId": null, "noradId": null, "mpcDesignation": "1P/Halley" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2449400.5,
+        "a": 17.834144,
+        "e": 0.967143,
+        "i": 162.26269,
+        "om": 58.42008,
+        "w": 111.33249,
+        "ma": 38.38426,
+        "periodDays": 27510.0
+      },
+      "milestones": [
+        { "date": "1705-01-01", "phase": "discovery", "title": "Edmond Halley Predicts Return", "description": "Proved comets orbit the Sun periodically." },
+        { "date": "1986-03-14", "phase": "flyby", "title": "ESA Giotto Close Flyby (596 km)", "description": "Captured first close-up images of a dark jetting comet nucleus." },
+        { "date": "2023-12-09", "phase": "approach", "title": "Aphelion Turning Point (35.1 AU)", "description": "Reached farthest point beyond Neptune; now accelerating back toward the Sun." },
+        { "date": "2061-07-28", "phase": "perihelion", "title": "Next Inner-System Return", "description": "Favorable Northern Hemisphere apparition at 0.59 AU from the Sun." }
+      ],
+      "sources": [
+        { "label": "JPL Small-Body Database (1P/Halley)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1P" }
+      ],
+      "accentColor": "#67e8f9"
+    },
+    {
+      "id": "comet-67p",
+      "name": "67P/Churyumov–Gerasimenko",
+      "shortName": "67P/C–G",
+      "objectClass": "comet",
+      "category": "comet",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Jupiter-Family Comet",
+      "targetBodyId": "heliocentric",
+      "summary": "Rubber-duck-shaped bilobed comet famously orbited by ESA's Rosetta and landed upon by Philae (2014–2016), completing a 6.44-year loop between Mars and Jupiter.",
+      "objectives": [
+        "Revealed molecular oxygen, amino acid glycine, and deuterium-rich water ice",
+        "Resting place of ESA's Rosetta orbiter and Philae lander",
+        "Returns to perihelion every 6.44 years (next perihelion: April 2028)"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "Short-period Jupiter-family comet (perihelion 1.21 AU, aphelion 5.68 AU).",
+        "disposition": "Natural active comet in 6.44-year heliocentric orbit"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 4.1,
+        "powerSource": "Solar-driven outgassing jets",
+        "instruments": ["Bilobed contact-binary nucleus (4.3 × 4.1 km)"]
+      },
+      "identifiers": { "horizonsId": "1000012", "cosparId": null, "noradId": null, "mpcDesignation": "67P" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2459520.5,
+        "a": 3.4628,
+        "e": 0.6498,
+        "i": 3.872,
+        "om": 36.33,
+        "w": 22.14,
+        "ma": 0.5,
+        "periodDays": 2354.0
+      },
+      "milestones": [
+        { "date": "1969-09-20", "phase": "discovery", "title": "Discovered in Kyiv", "description": "Spotted by Klim Churyumov and Svetlana Gerasimenko." },
+        { "date": "2014-11-12", "phase": "landing", "title": "Philae First Comet Landing", "description": "Historic touchdown on a comet nucleus by ESA's Rosetta mission." },
+        { "date": "2021-11-02", "phase": "perihelion", "title": "2021 Perihelion Passage", "description": "Bright telescopic apparition observed worldwide." },
+        { "date": "2028-04-09", "phase": "perihelion", "title": "Next Perihelion", "description": "Returns to 1.21 AU from the Sun." }
+      ],
+      "sources": [
+        { "label": "JPL SBDB (67P)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=67P" }
+      ],
+      "accentColor": "#a5f3fc"
+    },
+    {
+      "id": "asteroid-bennu",
+      "name": "101955 Bennu",
+      "shortName": "101955 Bennu",
+      "objectClass": "asteroid",
+      "category": "asteroid",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Near-Earth Apollo Orbit",
+      "targetBodyId": "heliocentric",
+      "summary": "490-meter carbonaceous rubble-pile near-Earth asteroid sampled by NASA's OSIRIS-REx — revealing building blocks of life and ancient brine minerals.",
+      "objectives": [
+        "Most thoroughly characterized potentially hazardous near-Earth asteroid",
+        "Returned 121.6 g of pristine material containing phosphates, organic molecules, and clays",
+        "Closely tracked for Yarkovsky thermal orbital drift toward a 2182 close approach"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "1.196-year Apollo orbit crossing Earth's orbital distance.",
+        "disposition": "Natural B-type near-Earth rubble-pile asteroid"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 0.49,
+        "powerSource": "N/A (Natural small body)",
+        "instruments": ["Spinning-top diamond rubble pile (mean diameter 490 m)"]
+      },
+      "identifiers": { "horizonsId": "2101955", "cosparId": null, "noradId": null, "mpcDesignation": "1999 RQ36" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2455562.5,
+        "a": 1.126391,
+        "e": 0.203745,
+        "i": 6.0349,
+        "om": 2.0609,
+        "w": 66.2231,
+        "ma": 101.7039,
+        "periodDays": 436.65
+      },
+      "milestones": [
+        { "date": "1999-09-11", "phase": "discovery", "title": "Discovered by LINEAR", "description": "Cataloged as 1999 RQ36." },
+        { "date": "2018-12-03", "phase": "orbit", "title": "OSIRIS-REx Arrival", "description": "Discovered unexpected pebble-ejection plumes." },
+        { "date": "2020-10-20", "phase": "sample", "title": "Surface Sampled", "description": "TAGSAM collected 121.6 g of Bennu material." }
+      ],
+      "sources": [
+        { "label": "JPL SBDB (101955 Bennu)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=101955" }
+      ],
+      "accentColor": "#a3e635"
+    },
+    {
+      "id": "asteroid-apophis",
+      "name": "99942 Apophis",
+      "shortName": "99942 Apophis",
+      "objectClass": "asteroid",
+      "category": "asteroid",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Near-Earth Aten Orbit",
+      "targetBodyId": "heliocentric",
+      "summary": "340-meter stony asteroid famous for its upcoming April 13, 2029 ultra-close Earth flyby — passing just 31,600 km above the surface, visible to the naked eye.",
+      "objectives": [
+        "Once-in-a-millennium natural tidal-perturbation experiment during the 2029 Earth flyby",
+        "Target of NASA's OSIRIS-APEX and planned ESA Ramses rapid-response reconnaissance",
+        "Ruled out for Earth impact for at least the next 100 years via precision radar"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "Earth's gravity on April 13, 2029 will reshape Apophis's orbit from Aten-class to Apollo-class.",
+        "disposition": "Natural Sq-type near-Earth asteroid (0% impact risk for 100+ years)"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 0.34,
+        "powerSource": "N/A (Natural small body)",
+        "instruments": ["Elongated bilobed stony asteroid (~370 × 170 m)"]
+      },
+      "identifiers": { "horizonsId": "2099942", "cosparId": null, "noradId": null, "mpcDesignation": "2004 MN4" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2460400.5,
+        "a": 0.922438,
+        "e": 0.191195,
+        "i": 3.3314,
+        "om": 204.446,
+        "w": 126.402,
+        "ma": 215.5,
+        "periodDays": 323.59
+      },
+      "milestones": [
+        { "date": "2004-06-19", "phase": "discovery", "title": "Discovered at Kitt Peak", "description": "Briefly held the highest Torino impact-scale rating ever recorded (level 4)." },
+        { "date": "2021-03-26", "phase": "science", "title": "Cleared of Impact for 100+ Years", "description": "Goldstone radar ruled out 2068 impact scenario." },
+        { "date": "2029-04-13", "phase": "approach", "title": "Historic 31,600 km Earth Flyby", "description": "Passes inside the geostationary satellite ring; naked-eye visible over Europe & Africa." }
+      ],
+      "sources": [
+        { "label": "JPL SBDB (99942 Apophis)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=99942" }
+      ],
+      "accentColor": "#bef264"
+    },
+    {
+      "id": "asteroid-psyche",
+      "name": "16 Psyche",
+      "shortName": "16 Psyche",
+      "objectClass": "asteroid",
+      "category": "asteroid",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Main Asteroid Belt",
+      "targetBodyId": "heliocentric",
+      "summary": "220-kilometer dense metal-rich world in the outer Main Asteroid Belt — one of the most massive M-type asteroids and destination of NASA's Psyche orbiter.",
+      "objectives": [
+        "Contains ~1% of the entire mass of the Main Asteroid Belt",
+        "Radar albedo indicates 30–60% metallic iron-nickel mixed with low-iron silicates",
+        "Destination of NASA's Psyche spacecraft arriving August 2029"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "5.0-year Main Belt orbit at 2.92 AU mean distance.",
+        "disposition": "Natural M-type protoplanetary core candidate"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 222.0,
+        "powerSource": "N/A (Natural small body)",
+        "instruments": ["Triaxial ellipsoid (~279 × 232 × 189 km)"]
+      },
+      "identifiers": { "horizonsId": "2000016", "cosparId": null, "noradId": null, "mpcDesignation": "16 Psyche" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2460400.5,
+        "a": 2.9235,
+        "e": 0.1339,
+        "i": 3.096,
+        "om": 150.02,
+        "w": 228.04,
+        "ma": 152.8,
+        "periodDays": 1825.8
+      },
+      "milestones": [
+        { "date": "1852-03-17", "phase": "discovery", "title": "Discovered in Naples", "description": "16th asteroid ever discovered, by Annibale de Gasparis." },
+        { "date": "2029-08-01", "phase": "orbit", "title": "NASA Psyche Spacecraft Arrival", "description": "First close exploration of a metal-rich world." }
+      ],
+      "sources": [
+        { "label": "JPL SBDB (16 Psyche)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=16" }
+      ],
+      "accentColor": "#cbd5e1"
+    },
+    {
+      "id": "ceres",
+      "name": "1 Ceres",
+      "shortName": "1 Ceres",
+      "objectClass": "dwarf_planet",
+      "category": "dwarf_planet",
+      "status": "natural",
+      "agencies": ["Natural"],
+      "primaryNation": "Natural",
+      "nations": ["Natural"],
+      "targetBody": "Main Asteroid Belt",
+      "targetBodyId": "heliocentric",
+      "summary": "The inner Solar System's only dwarf planet — an ice-rich ocean-remnant world in the Main Asteroid Belt mapped in detail by NASA's Dawn mission (2015–2018).",
+      "objectives": [
+        "Accounts for roughly one-third of the Main Asteroid Belt's entire mass",
+        "Hosts bright sodium-carbonate brine deposits in Occator Crater and cryovolcano Ahuna Mons",
+        "Orbiting graveyard of NASA's ion-propelled Dawn spacecraft"
+      ],
+      "launch": null,
+      "lifetime": {
+        "expectedYears": null,
+        "nominalEndDate": null,
+        "extendedNote": "4.6-year heliocentric orbit at 2.77 AU.",
+        "disposition": "Natural Main Belt dwarf planet"
+      },
+      "hardware": {
+        "massKg": null,
+        "diameterKm": 939.4,
+        "powerSource": "N/A (Natural dwarf planet)",
+        "instruments": ["Differentiated rocky core + muddy ice/brine mantle"]
+      },
+      "identifiers": { "horizonsId": "2000001", "cosparId": null, "noradId": null, "mpcDesignation": "1 Ceres" },
+      "ephemeris": {
+        "model": "keplerian",
+        "parentBody": "sun",
+        "epochJd": 2460400.5,
+        "a": 2.7675,
+        "e": 0.0758,
+        "i": 10.593,
+        "om": 80.305,
+        "w": 73.597,
+        "ma": 291.4,
+        "periodDays": 1681.6
+      },
+      "milestones": [
+        { "date": "1801-01-01", "phase": "discovery", "title": "Discovered by Giuseppe Piazzi", "description": "First body discovered in the Main Asteroid Belt." },
+        { "date": "2015-03-06", "phase": "orbit", "title": "NASA Dawn Enters Orbit", "description": "First spacecraft ever to orbit a dwarf planet." },
+        { "date": "2018-11-01", "phase": "disposition", "title": "Dawn Enters Planetary-Protection Orbit", "description": "Dawn remains in stable orbit for decades to protect Ceres's brines." }
+      ],
+      "sources": [
+        { "label": "JPL SBDB (1 Ceres)", "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1" }
+      ],
+      "accentColor": "#d4d4d8"
+    }
+  ]
+}

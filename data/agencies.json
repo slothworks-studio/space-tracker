@@ -1,0 +1,15 @@
+{
+  "NASA": { "name": "NASA", "fullName": "National Aeronautics and Space Administration", "nation": "USA", "flag": "US", "color": "#4da3ff" },
+  "ESA": { "name": "ESA", "fullName": "European Space Agency", "nation": "Europe", "flag": "EU", "color": "#60c5ff" },
+  "CNSA": { "name": "CNSA", "fullName": "China National Space Administration", "nation": "China", "flag": "CN", "color": "#ff5e6c" },
+  "CMSA": { "name": "CMSA", "fullName": "China Manned Space Agency", "nation": "China", "flag": "CN", "color": "#ff5e6c" },
+  "JAXA": { "name": "JAXA", "fullName": "Japan Aerospace Exploration Agency", "nation": "Japan", "flag": "JP", "color": "#ff8f5e" },
+  "ISRO": { "name": "ISRO", "fullName": "Indian Space Research Organisation", "nation": "India", "flag": "IN", "color": "#ffb347" },
+  "MBRSC": { "name": "MBRSC", "fullName": "Mohammed Bin Rashid Space Centre", "nation": "UAE", "flag": "AE", "color": "#4ce0b3" },
+  "KARI": { "name": "KARI", "fullName": "Korea Aerospace Research Institute", "nation": "South Korea", "flag": "KR", "color": "#7b8cff" },
+  "Roscosmos": { "name": "Roscosmos", "fullName": "Roscosmos State Space Corporation", "nation": "Russia", "flag": "RU", "color": "#c084fc" },
+  "CSA": { "name": "CSA", "fullName": "Canadian Space Agency", "nation": "Canada", "flag": "CA", "color": "#f472b6" },
+  "DLR": { "name": "DLR", "fullName": "German Aerospace Center", "nation": "Germany", "flag": "DE", "color": "#94a3b8" },
+  "CNES": { "name": "CNES", "fullName": "Centre National d'Études Spatiales", "nation": "France", "flag": "FR", "color": "#38bdf8" },
+  "Natural": { "name": "Natural Body", "fullName": "Solar System Small Body / Natural Object", "nation": "Natural", "flag": "SS", "color": "#a3e635" }
+}

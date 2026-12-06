@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slothworks.studio/schemas/space-tracker/tracked-object.schema.json",
+  "title": "Space Tracker Unified Tracked Object Catalog",
+  "description": "Extensible schema for scientific space missions, space stations, comets, asteroids, and dwarf planets. Designed for programmatic updates from NASA JPL Horizons, NSSDCA, agency portals, or automated bots.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "objects"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/TrackedObject" }
+    }
+  },
+  "$defs": {
+    "TrackedObject": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "objectClass",
+        "category",
+        "status",
+        "agencies",
+        "primaryNation",
+        "nations",
+        "targetBody",
+        "targetBodyId",
+        "summary",
+        "objectives",
+        "ephemeris",
+        "milestones"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe unique slug used in routing (#/mission/<id>)."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "shortName": { "type": "string" },
+        "objectClass": {
+          "type": "string",
+          "enum": ["spacecraft", "station", "comet", "asteroid", "dwarf_planet"]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "telescope",
+            "orbiter",
+            "rover",
+            "lander",
+            "sample_return",
+            "flyby",
+            "solar_probe",
+            "interstellar",
+            "station",
+            "comet",
+            "asteroid",
+            "dwarf_planet"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "en_route", "planned", "completed", "natural"]
+        },
+        "agencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "primaryNation": { "type": "string" },
+        "nations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "targetBody": { "type": "string" },
+        "targetBodyId": {
+          "type": "string",
+          "description": "Body ID from data/planets.json (sun, mercury, venus, earth, moon, mars, jupiter, saturn, uranus, neptune, pluto) or 'interstellar' / 'heliocentric'."
+        },
+        "summary": { "type": "string" },
+        "objectives": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "launch": {
+          "type": ["object", "null"],
+          "properties": {
+            "date": { "type": "string", "description": "ISO-8601 UTC launch date or discovery date" },
+            "provider": { "type": "string" },
+            "vehicle": { "type": "string" },
+            "site": { "type": "string" }
+          },
+          "required": ["date"]
+        },
+        "lifetime": {
+          "type": ["object", "null"],
+          "properties": {
+            "expectedYears": { "type": ["number", "null"] },
+            "nominalEndDate": { "type": ["string", "null"] },
+            "extendedNote": { "type": "string" },
+            "disposition": { "type": "string" }
+          }
+        },
+        "hardware": {
+          "type": ["object", "null"],
+          "properties": {
+            "massKg": { "type": ["number", "null"] },
+            "diameterKm": { "type": ["number", "null"] },
+            "powerSource": { "type": "string" },
+            "instruments": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "identifiers": {
+          "type": "object",
+          "properties": {
+            "horizonsId": { "type": ["string", "null"], "description": "NASA JPL Horizons COMMAND ID (e.g. '-170' for JWST, '-31' for Voyager 1, '101955' for Bennu)" },
+            "cosparId": { "type": ["string", "null"] },
+            "noradId": { "type": ["string", "null"] },
+            "nssdcaId": { "type": ["string", "null"] },
+            "mpcDesignation": { "type": ["string", "null"] }
+          }
+        },
+        "ephemeris": {
+          "type": "object",
+          "required": ["model"],
+          "properties": {
+            "model": {
+              "type": "string",
+              "enum": ["keplerian", "planetocentric", "lagrange", "surface", "trajectory"]
+            },
+            "parentBody": { "type": "string" },
+            "epochJd": { "type": "number" },
+            "a": { "type": "number", "description": "Semi-major axis (AU for heliocentric keplerian, km for planetocentric)" },
+            "e": { "type": "number", "minimum": 0 },
+            "i": { "type": "number", "description": "Inclination in degrees" },
+            "om": { "type": "number", "description": "Longitude of ascending node (Omega) in degrees" },
+            "w": { "type": "number", "description": "Argument of periapsis (omega) in degrees" },
+            "ma": { "type": "number", "description": "Mean anomaly at epoch in degrees" },
+            "periodDays": { "type": "number" },
+            "lagrangePoint": { "type": "string", "enum": ["L1", "L2", "L4", "L5"] },
+            "haloRadiusKm": { "type": "number" },
+            "haloPeriodDays": { "type": "number" },
+            "latDeg": { "type": "number" },
+            "lonDeg": { "type": "number" },
+            "siteName": { "type": "string" },
+            "waypoints": {
+              "type": "array",
+              "description": "Time-ordered heliocentric waypoints [date, rAU, lonDeg, latDeg] or body references for deep-space trajectories",
+              "items": {
+                "type": "object",
+                "required": ["date"],
+                "properties": {
+                  "date": { "type": "string" },
+                  "body": { "type": "string" },
+                  "rAU": { "type": "number" },
+                  "lonDeg": { "type": "number" },
+                  "latDeg": { "type": "number" },
+                  "label": { "type": "string" }
+                }
+              }
+            },
+            "escapeRateAUPerYear": { "type": "number" },
+            "horizonsSyncedAt": { "type": ["string", "null"] }
+          }
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["date", "phase", "title"],
+            "properties": {
+              "date": { "type": "string" },
+              "phase": {
+                "type": "string",
+                "enum": ["launch", "deployment", "flyby", "cruise", "orbit", "landing", "sample", "science", "extended", "disposition", "discovery", "perihelion", "approach"]
+              },
+              "title": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "accentColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  }
+}

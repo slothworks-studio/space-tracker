@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Space Tracker — 3D Solar System Scientific Mission Observatory</title>
+    <meta
+      name="description"
+      content="Interactive 3D solar system map tracking international scientific space missions, telescopes, rovers, orbiters, comets, and asteroids."
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.min.js",
+          "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="viewport" aria-label="Interactive 3D Solar System Map"></div>
+    <div id="labels-layer"></div>
+
+    <header id="topbar" class="topbar"></header>
+    <aside id="sidebar" class="sidebar" aria-label="Mission Catalog"></aside>
+    <aside id="detail-overlay" class="detail-overlay" aria-label="Mission Details"></aside>
+    <div class="hud-hint">Drag to orbit · Right-drag to pan · Scroll to zoom · Press / to search · Press T for Top-Down</div>
+    <div class="zoom-controls" aria-label="Touch Zoom Controls">
+      <button type="button" class="zoom-btn" id="btn-zoom-in" aria-label="Zoom In">+</button>
+      <button type="button" class="zoom-btn" id="btn-zoom-out" aria-label="Zoom Out">−</button>
+    </div>
+    <footer id="timeline-bar" class="timeline-bar" aria-label="Epoch Timeline Controls"></footer>
+
+    <main id="dossier-overlay" class="dossier-overlay" aria-label="Mission Dossier Page"></main>
+    <div id="modal-root" class="modal-root"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
