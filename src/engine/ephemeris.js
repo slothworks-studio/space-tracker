@@ -8,9 +8,25 @@
  *  - Piecewise deep-space trajectories with gravity assists & hyperbolic escape (Voyagers, New Horizons, Europa Clipper, JUICE, BepiColombo, Psyche, Lucy)
  */
 
-import { AU_IN_KM, J2000_JD, dateToJd, eclipticAuToScene } from './scale.js';
+import { AU_IN_KM, J2000_JD, auToSceneRadius, dateToJd, eclipticAuToScene } from './scale.js';
 
 const DEG2RAD = Math.PI / 180;
+
+// Maximum visual apoapsis distance around each body in Orrery mode so high-eccentricity
+// planetocentric ellipses (Juno, Akatsuki, Queqiao-2, Tianwen-1) remain pure ellipses
+// without encroaching on neighboring planets.
+const SAFE_HILL_VIS = {
+  mercury: 2.0,
+  venus: 2.35,
+  earth: 1.55,
+  moon: 1.12,
+  mars: 2.65,
+  jupiter: 6.5,
+  saturn: 6.2,
+  uranus: 4.5,
+  neptune: 4.5,
+  pluto: 1.8,
+};
 
 /**
  * Solve Kepler's Equation M = E - e * sin(E) via Newton-Raphson iteration.
@@ -30,20 +46,23 @@ export function solveKepler(M, e) {
 }
 
 /**
- * Compute 3D orbital position in ecliptic frame from Keplerian elements at a given Julian Date.
- * Units match `elements.a` (AU for heliocentric, km for planetocentric).
+ * Compute 3D orbital state in ecliptic frame from Keplerian elements at a given Julian Date,
+ * including exact radius `r` and `cosNu` (cosine of true anomaly) for exact visual-ellipse projection.
  */
-export function keplerianPosition(elements, jd, epochJd = J2000_JD) {
+export function keplerianState(elements, jd, epochJd = J2000_JD) {
   const { a, e, i, om, w, ma, periodDays } = elements;
+  const ecc = Math.min(Math.max(e || 0, 0), 0.995);
   const period = periodDays || 365.25636 * Math.pow(Math.abs(a), 1.5);
   const n = (2 * Math.PI) / period; // rad/day
-  const M = ma * DEG2RAD + n * (jd - epochJd);
-  const E = solveKepler(M, Math.min(e, 0.995));
+  const M = (ma || 0) * DEG2RAD + n * (jd - epochJd);
+  const E = solveKepler(M, ecc);
 
   const cosE = Math.cos(E);
   const sinE = Math.sin(E);
-  const xOrb = a * (cosE - e);
-  const yOrb = a * Math.sqrt(Math.max(0, 1 - e * e)) * sinE;
+  const xOrb = a * (cosE - ecc);
+  const yOrb = a * Math.sqrt(Math.max(0, 1 - ecc * ecc)) * sinE;
+  const r = Math.hypot(xOrb, yOrb) || 1e-9;
+  const cosNu = xOrb / r;
 
   const cosO = Math.cos(om * DEG2RAD);
   const sinO = Math.sin(om * DEG2RAD);
@@ -64,7 +83,106 @@ export function keplerianPosition(elements, jd, epochJd = J2000_JD) {
     x: px * xOrb + qx * yOrb,
     y: py * xOrb + qy * yOrb,
     z: pz * xOrb + qz * yOrb,
+    r,
+    cosNu,
   };
+}
+
+/**
+ * Compute 3D orbital position in ecliptic frame from Keplerian elements at a given Julian Date.
+ * Units match `elements.a` (AU for heliocentric, km for planetocentric).
+ */
+export function keplerianPosition(elements, jd, epochJd = J2000_JD) {
+  const { x, y, z } = keplerianState(elements, jd, epochJd);
+  return { x, y, z };
+}
+
+/**
+ * Construct a mathematically pure visual Keplerian ellipse in scene units for a heliocentric orbit.
+ * Maps true perihelion and aphelion via auToSceneRadius while keeping the Sun at the exact focus
+ * (eliminating teardrop/keyhole distortion on high-eccentricity orbits like 1P/Halley or Parker Solar Probe).
+ */
+export function getHeliocentricVisualElements(elements, scaleMode = 'orrery') {
+  const ecc = Math.min(Math.max(elements.e || 0, 0), 0.995);
+  if (scaleMode === 'proportional') {
+    return { ...elements, a: elements.a * 22.0, e: ecc };
+  }
+  const rpAU = Math.max(1e-4, elements.a * (1 - ecc));
+  const raAU = Math.max(rpAU, elements.a * (1 + ecc));
+  const rpVis = auToSceneRadius(rpAU, scaleMode);
+  const raVis = auToSceneRadius(raAU, scaleMode);
+  const aVis = (rpVis + raVis) / 2;
+  const eVis = (raVis - rpVis) / Math.max(1e-9, raVis + rpVis);
+  return { ...elements, a: aVis, e: eVis };
+}
+
+/**
+ * Construct a mathematically pure visual Keplerian ellipse in scene units for a planetocentric orbit.
+ * Guarantees periapsis clears the parent planet's visual sphere and apoapsis stays inside its visual Hill space,
+ * with the parent body at the exact gravitational focus (zero radial clamping / keyhole distortion).
+ */
+export function getPlanetocentricVisualElements(ephem, parent) {
+  const rpParent = parent.visualRadius;
+  const maxVis = SAFE_HILL_VIS[parent.body.id] || rpParent * 3.8;
+  const baseR = ephem.visualOrbitRadius || rpParent * 1.65;
+  const eTrue = Math.max(0, Math.min(0.99, ephem.e || 0));
+
+  if (eTrue < 0.05) {
+    const aVis = Math.max(rpParent * 1.22, Math.min(maxVis, baseR));
+    return { ...ephem, a: aVis, e: eTrue };
+  }
+
+  const bodyRadiusKm = parent.body.radiusKm || 6371;
+  const rpRatio = Math.max(1.05, (ephem.a * (1 - eTrue)) / bodyRadiusKm);
+  const raRatio = Math.max(rpRatio, (ephem.a * (1 + eTrue)) / bodyRadiusKm);
+
+  const minSafeRp = rpParent * 1.18;
+  const rpVis = Math.min(
+    maxVis * 0.55,
+    minSafeRp + rpParent * 0.24 * Math.log1p(Math.max(0, rpRatio - 1.05))
+  );
+
+  const naturalRa = rpVis * ((1 + eTrue) / (1 - eTrue));
+  const spanFactor = Math.min(1, Math.log1p(raRatio / rpRatio) / Math.log1p(40));
+  const softCap = rpVis + (maxVis - rpVis) * (0.45 + 0.55 * spanFactor);
+  const raVis = Math.max(rpVis * 1.05, Math.min(naturalRa, softCap, maxVis));
+
+  const aVis = (rpVis + raVis) / 2;
+  const eVis = (raVis - rpVis) / Math.max(1e-9, raVis + rpVis);
+  return { ...ephem, a: aVis, e: eVis };
+}
+
+/**
+ * Project a physical Keplerian state onto its corresponding pure visual ellipse at the EXACT
+ * same true anomaly and 3D orbital plane, returning Three.js scene coordinates.
+ */
+export function projectKeplerToVisualScene(physState, visualElements, originScene = null) {
+  const aVis = visualElements.a;
+  const eVis = visualElements.e;
+  const rVis = (aVis * (1 - eVis * eVis)) / Math.max(1e-6, 1 + eVis * physState.cosNu);
+  const invR = 1 / (physState.r || 1);
+  const ox = originScene ? originScene.x : 0;
+  const oy = originScene ? originScene.y : 0;
+  const oz = originScene ? originScene.z : 0;
+  return {
+    x: ox + physState.x * invR * rVis,
+    y: oy + physState.z * invR * rVis,
+    z: oz - physState.y * invR * rVis,
+  };
+}
+
+/**
+ * Sample a pure visual Keplerian ellipse directly into Three.js scene coordinates.
+ */
+export function sampleVisualKeplerOrbitScene(visualElements, segments = 160, originScene = null) {
+  const ox = originScene ? originScene.x : 0;
+  const oy = originScene ? originScene.y : 0;
+  const oz = originScene ? originScene.z : 0;
+  return sampleKeplerianOrbit(visualElements, segments).map((p) => ({
+    x: ox + p.x,
+    y: oy + p.z,
+    z: oz - p.y,
+  }));
 }
 
 /**
@@ -118,11 +236,12 @@ export function computeBodyStates(planetsData, jd, scaleMode = 'orrery') {
         visualRadius: body.visualRadius,
       });
     } else if (body.parentBody === 'sun' && body.elements) {
-      const au = keplerianPosition(body.elements, jd, epochJd);
-      const scene = eclipticAuToScene(au, scaleMode);
+      const phys = keplerianState(body.elements, jd, epochJd);
+      const visEl = getHeliocentricVisualElements(body.elements, scaleMode);
+      const scene = projectKeplerToVisualScene(phys, visEl);
       states.set(body.id, {
         body,
-        au,
+        au: { x: phys.x, y: phys.y, z: phys.z },
         scene,
         visualRadius: body.visualRadius,
       });
@@ -237,28 +356,22 @@ export function computeObjectState(obj, planetsData, bodyStates, jd, scaleMode =
       z: earthState.scene.z,
     };
   } else if (ephem.model === 'keplerian') {
-    au = keplerianPosition(ephem, jd, ephem.epochJd || J2000_JD);
-    scene = eclipticAuToScene(au, scaleMode);
+    const phys = keplerianState(ephem, jd, ephem.epochJd || J2000_JD);
+    au = { x: phys.x, y: phys.y, z: phys.z };
+    const visEl = getHeliocentricVisualElements(ephem, scaleMode);
+    scene = projectKeplerToVisualScene(phys, visEl);
   } else if (ephem.model === 'planetocentric') {
     const parent = bodyStates.get(ephem.parentBody || 'earth');
     if (parent) {
       parentScene = parent.scene;
-      // Scale angular speed gently so rapid LEO orbits remain readable while scrubbing
-      const localKm = keplerianPosition(ephem, jd, ephem.epochJd || J2000_JD);
-      const rKm = Math.hypot(localKm.x, localKm.y, localKm.z) || 1;
+      const phys = keplerianState(ephem, jd, ephem.epochJd || J2000_JD);
       au = {
-        x: parent.au.x + localKm.x / AU_IN_KM,
-        y: parent.au.y + localKm.y / AU_IN_KM,
-        z: parent.au.z + localKm.z / AU_IN_KM,
+        x: parent.au.x + phys.x / AU_IN_KM,
+        y: parent.au.y + phys.y / AU_IN_KM,
+        z: parent.au.z + phys.z / AU_IN_KM,
       };
-      const baseVisualR = ephem.visualOrbitRadius || parent.visualRadius * 1.65;
-      const eccScale = rKm / (ephem.a || rKm);
-      const rVis = baseVisualR * Math.max(0.65, Math.min(1.55, eccScale));
-      scene = {
-        x: parent.scene.x + (localKm.x / rKm) * rVis,
-        y: parent.scene.y + (localKm.z / rKm) * rVis,
-        z: parent.scene.z - (localKm.y / rKm) * rVis,
-      };
+      const visEl = getPlanetocentricVisualElements(ephem, parent);
+      scene = projectKeplerToVisualScene(phys, visEl, parent.scene);
     }
   } else if (ephem.model === 'lagrange') {
     const parent = bodyStates.get(ephem.parentBody || 'earth');
@@ -409,10 +522,10 @@ export function sampleObjectPathScene(obj, planetsData, bodyStates, jd, scaleMod
   const ephem = obj.ephemeris;
 
   if (ephem.model === 'keplerian') {
-    const auPts = sampleKeplerianOrbit(ephem, 180);
+    const visEl = getHeliocentricVisualElements(ephem, scaleMode);
     return {
       closed: true,
-      points: auPts.map((p) => eclipticAuToScene(p, scaleMode)),
+      points: sampleVisualKeplerOrbitScene(visEl, 192),
       waypointMarkers: [],
     };
   }
@@ -420,19 +533,12 @@ export function sampleObjectPathScene(obj, planetsData, bodyStates, jd, scaleMod
   if (ephem.model === 'planetocentric') {
     const parent = bodyStates.get(ephem.parentBody || 'earth');
     if (!parent) return { closed: true, points: [], waypointMarkers: [] };
-    const kmPts = sampleKeplerianOrbit(ephem, 128);
-    const baseVisualR = ephem.visualOrbitRadius || parent.visualRadius * 1.65;
-    const points = kmPts.map((localKm) => {
-      const rKm = Math.hypot(localKm.x, localKm.y, localKm.z) || 1;
-      const eccScale = rKm / (ephem.a || rKm);
-      const rVis = baseVisualR * Math.max(0.65, Math.min(1.55, eccScale));
-      return {
-        x: parent.scene.x + (localKm.x / rKm) * rVis,
-        y: parent.scene.y + (localKm.z / rKm) * rVis,
-        z: parent.scene.z - (localKm.y / rKm) * rVis,
-      };
-    });
-    return { closed: true, points, waypointMarkers: [] };
+    const visEl = getPlanetocentricVisualElements(ephem, parent);
+    return {
+      closed: true,
+      points: sampleVisualKeplerOrbitScene(visEl, 160, parent.scene),
+      waypointMarkers: [],
+    };
   }
 
   if (ephem.model === 'lagrange') {
@@ -461,11 +567,11 @@ export function sampleObjectPathScene(obj, planetsData, bodyStates, jd, scaleMod
   if (ephem.model === 'surface') {
     const parent = bodyStates.get(ephem.parentBody || 'mars');
     if (!parent || !parent.body.elements) return { closed: true, points: [], waypointMarkers: [] };
-    // Show parent body's heliocentric orbit + highlight local latitude ring
-    const auPts = sampleKeplerianOrbit(parent.body.elements, 160);
+    // Show parent body's heliocentric orbit using the same pure visual ellipse
+    const visEl = getHeliocentricVisualElements(parent.body.elements, scaleMode);
     return {
       closed: true,
-      points: auPts.map((p) => eclipticAuToScene(p, scaleMode)),
+      points: sampleVisualKeplerOrbitScene(visEl, 192),
       waypointMarkers: [],
     };
   }

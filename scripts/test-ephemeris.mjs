@@ -4,7 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { computeBodyStates, computeObjectState, keplerianPosition, solveKepler } from '../src/engine/ephemeris.js';
+import {
+  computeBodyStates,
+  computeObjectState,
+  keplerianPosition,
+  sampleObjectPathScene,
+  solveKepler,
+} from '../src/engine/ephemeris.js';
 import { auToSceneRadius, dateToJd } from '../src/engine/scale.js';
 import { fuzzyMatchString, fuzzyScoreObject } from '../src/ui/fuzzySearch.js';
 import { parseHorizonsElements } from './sync-horizons.mjs';
@@ -48,6 +54,63 @@ test('All catalog objects compute finite positions across 1978, 2026, and 2033',
       const st = computeObjectState(obj, planets, bodyStates, jd, 'orrery');
       assert.ok(Number.isFinite(st.scene.x) && Number.isFinite(st.scene.y) && Number.isFinite(st.scene.z), `Finite scene pos for ${obj.id} at ${iso}`);
       assert.ok(Number.isFinite(st.distSunAU), `Finite distSunAU for ${obj.id}`);
+    }
+  }
+});
+
+test('All closed orbital paths are strictly convex pure Keplerian ellipses with spacecraft on-path', () => {
+  const jd = dateToJd('2026-12-06T12:00:00Z');
+  const bodyStates = computeBodyStates(planets, jd, 'orrery');
+
+  for (const obj of catalog.objects) {
+    const { closed, points } = sampleObjectPathScene(obj, planets, bodyStates, jd, 'orrery');
+    if (!closed || points.length < 16) continue;
+
+    // 1. Verify strict convexity in orbital plane (zero keyhole pinches or inflections)
+    const n = points.length - 1;
+    const cx = points.slice(0, n).reduce((s, p) => s + p.x, 0) / n;
+    const cy = points.slice(0, n).reduce((s, p) => s + p.y, 0) / n;
+    const cz = points.slice(0, n).reduce((s, p) => s + p.z, 0) / n;
+    let nx = 0, ny = 0, nz = 0;
+    for (let i = 0; i < n; i++) {
+      const a = points[i];
+      const b = points[(i + 1) % n];
+      nx += (a.y - cy) * (b.z - cz) - (a.z - cz) * (b.y - cy);
+      ny += (a.z - cz) * (b.x - cx) - (a.x - cx) * (b.z - cz);
+      nz += (a.x - cx) * (b.y - cy) - (a.y - cy) * (b.x - cx);
+    }
+    const nl = Math.hypot(nx, ny, nz) || 1;
+    nx /= nl; ny /= nl; nz /= nl;
+
+    let pos = 0, neg = 0;
+    for (let i = 0; i < n; i++) {
+      const p0 = points[(i - 1 + n) % n];
+      const p1 = points[i];
+      const p2 = points[(i + 1) % n];
+      const ux = p1.x - p0.x, uy = p1.y - p0.y, uz = p1.z - p0.z;
+      const vx = p2.x - p1.x, vy = p2.y - p1.y, vz = p2.z - p1.z;
+      const cross = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz;
+      if (cross > 1e-6) pos++;
+      else if (cross < -1e-6) neg++;
+    }
+    assert.ok(
+      pos === 0 || neg === 0,
+      `Expected strictly convex ellipse for ${obj.id} (${obj.ephemeris.model}), got pos=${pos}, neg=${neg}`
+    );
+
+    // 2. Verify planetocentric orbits clear parent visual sphere & spacecraft sits on its orbital curve
+    if (obj.ephemeris.model === 'planetocentric') {
+      const parent = bodyStates.get(obj.ephemeris.parentBody);
+      for (const p of points) {
+        const dParent = Math.hypot(p.x - parent.scene.x, p.y - parent.scene.y, p.z - parent.scene.z);
+        assert.ok(dParent > parent.visualRadius * 1.05, `${obj.id} clipped inside ${parent.body.id}`);
+      }
+      const st = computeObjectState(obj, planets, bodyStates, jd, 'orrery');
+      const minDistToCurve = points.reduce(
+        (m, p) => Math.min(m, Math.hypot(p.x - st.scene.x, p.y - st.scene.y, p.z - st.scene.z)),
+        Infinity
+      );
+      assert.ok(minDistToCurve < 0.25, `${obj.id} marker deviated from drawn orbit by ${minDistToCurve}`);
     }
   }
 });

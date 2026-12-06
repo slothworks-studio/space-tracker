@@ -13,10 +13,11 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   computeBodyStates,
   computeObjectState,
-  sampleKeplerianOrbit,
+  getHeliocentricVisualElements,
   sampleObjectPathScene,
+  sampleVisualKeplerOrbitScene,
 } from './ephemeris.js';
-import { auToSceneRadius, eclipticAuToScene } from './scale.js';
+import { auToSceneRadius } from './scale.js';
 import {
   createAtmosphereMaterial,
   createEarthCloudsTexture,
@@ -445,11 +446,10 @@ export class SolarSystemEngine {
   }
 
   _createPlanetOrbitLine(body) {
-    const auPts = sampleKeplerianOrbit(body.elements, 192);
-    const scenePts = auPts.map((p) => {
-      const s = eclipticAuToScene(p, this.scaleMode);
-      return new THREE.Vector3(s.x, s.y, s.z);
-    });
+    const visEl = getHeliocentricVisualElements(body.elements, this.scaleMode);
+    const scenePts = sampleVisualKeplerOrbitScene(visEl, 192).map(
+      (s) => new THREE.Vector3(s.x, s.y, s.z)
+    );
     const geo = new THREE.BufferGeometry().setFromPoints(scenePts);
     const mat = new THREE.LineBasicMaterial({
       color: body.orbitColor || '#475569',
@@ -744,11 +744,19 @@ export class SolarSystemEngine {
         elev = dist * 0.45;
       } else {
         const obj = this.catalogData.objects.find((o) => o.id === id);
-        if (obj?.ephemeris.model === 'surface' || obj?.ephemeris.model === 'planetocentric') {
+        if (obj?.ephemeris.model === 'surface') {
           const parent = this.bodyStates.get(obj.ephemeris.parentBody);
           const pvr = parent?.visualRadius || 0.8;
           dist = Math.max(2.6, pvr * 4.4);
           elev = dist * 0.42;
+        } else if (obj?.ephemeris.model === 'planetocentric') {
+          const parent = this.bodyStates.get(obj.ephemeris.parentBody);
+          const pvr = parent?.visualRadius || 0.8;
+          const parentDist = parent
+            ? pos.distanceTo(new THREE.Vector3(parent.scene.x, parent.scene.y, parent.scene.z))
+            : pvr * 2;
+          dist = Math.max(2.8, pvr * 4.6, parentDist * 2.15);
+          elev = dist * 0.44;
         } else if (obj?.ephemeris.model === 'lagrange') {
           dist = 5.4;
           elev = 2.6;
