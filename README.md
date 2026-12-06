@@ -37,7 +37,11 @@ node scripts/sync-horizons.mjs
 node --test scripts/test-ephemeris.mjs
 ```
 
-## Cloudflare Pages Deployment (`slothworks.studio`)
+## Cloudflare Workers Deployment (`space.slothworks.studio`)
 
-- Deploy the repository root directly as a static Cloudflare Pages project (`_redirects` is pre-configured).
-- Optionally attach `cloudflare/horizons-proxy-worker.js` to `/api/horizons` for live browser-side NASA JPL Horizons queries.
+Configured via `wrangler.toml` using Cloudflare Workers Static Assets (free tier) with `/api/horizons` routed to `cloudflare/horizons-proxy-worker.js` and bound to custom domain `space.slothworks.studio`:
+
+```bash
+npm run build
+npm run deploy
+```

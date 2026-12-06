@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "deploy": "npm run build && wrangler deploy",
     "validate": "node scripts/validate-catalog.mjs",
     "sync:horizons": "node scripts/sync-horizons.mjs",
     "test": "node --test scripts/test-ephemeris.mjs"
@@ -18,5 +20,8 @@
     "missions",
     "astronomy"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
 }
